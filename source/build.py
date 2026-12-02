@@ -1,8 +1,10 @@
 """Render the portfolio from its verified content. No browser build step is required."""
 
-from pathlib import Path
-from html import escape
 import json
+from datetime import datetime
+from html import escape
+from pathlib import Path
+from zoneinfo import ZoneInfo
 
 root = Path(__file__).resolve().parents[1]
 source = root / "source"
@@ -22,27 +24,37 @@ def link(href, label, cls=""):
 
 def shell(title, description, body, prefix="", path="", cover=None):
     if cover is None:
-        cover = "assets/portfolio-preview.jpg?brand=rl"
-        image_alt = "Rasmus Lantz, apps and automation for iOS and Android"
+        cover = "assets/portfolio-preview.jpg?art=workshop"
+        image_alt = "Barcelona route map, a delivery note and a Raspberry Pi on a developer’s workbench"
         image_size = '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
     else:
         image_alt = escape(title.split("|")[0].strip() + " project cover", quote=True)
         image_size = ""
     home = prefix + "index.html"
-    nav = (
-        link(prefix + "projects.html", "Apps")
-        + link(home + "#automation", "Automation")
-        + link(home + "#experience", "Career")
+    nav_items = [
+        ("projects.html", "Apps"),
+        ("automation.html", "Automation"),
+        ("career.html", "Career"),
+    ]
+    nav = "".join(
+        f'<a href="{prefix}{url}"'
+        + (
+            ' aria-current="page"'
+            if path == url or (label == "Apps" and path.startswith("apps/"))
+            else ""
+        )
+        + f">{label}</a>"
+        for url, label in nav_items
     )
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)}</title><meta name="description" content="{escape(description, quote=True)}">
-<link rel="canonical" href="{site}{path}"><meta name="theme-color" content="#faf9f5">
+<link rel="canonical" href="{site}{path}"><meta name="theme-color" content="#fcfaf4">
 <meta property="og:type" content="website"><meta property="og:url" content="{site}{path}">
 <meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(description, quote=True)}"><meta property="og:image" content="{site}{cover}">
 <meta property="og:image:alt" content="{image_alt}">{image_size}<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{site}{cover}"><meta name="twitter:image:alt" content="{image_alt}">
-<link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg?brand=rl"><link rel="apple-touch-icon" href="{prefix}assets/rasmus-lantz-rl.png"><link rel="stylesheet" href="{prefix}styles.css"><script defer src="{prefix}script.js"></script></head><body>
-<a class="skip" href="#main">Skip to content</a><header class="mast wrap"><a class="brand" href="{home}"><img class="monogram" src="{prefix}favicon.svg?brand=rl" width="34" height="34" alt=""><span class="brand-name">Rasmus Lantz</span></a>
+<link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg?art=workshop"><link rel="apple-touch-icon" href="{prefix}assets/rasmus-lantz-rl.png?art=workshop"><link rel="stylesheet" href="{prefix}styles.css"><script defer src="{prefix}script.js"></script></head><body>
+<a class="skip" href="#main">Skip to content</a><header class="mast wrap"><a class="brand" href="{home}"><img class="monogram" src="{prefix}favicon.svg?art=workshop" width="34" height="34" alt=""><span class="brand-name">Rasmus Lantz</span></a>
 <nav aria-label="Main navigation">{nav}<a class="cv" href="{prefix}Rasmus_Lantz_CV.pdf" download="Rasmus_Lantz_CV.pdf" aria-label="Download CV (PDF)">CV ↓</a></nav></header>
 <main id="main">{body}</main>
 <footer class="wrap footer" id="contact"><div><h2>Get in touch</h2>{link(mail, "rasmus.lantz@gmail.com")}</div><nav aria-label="External profiles">{link(github, "GitHub ↗")}{link(linkedin, "LinkedIn ↗")}{link(store, "App Store ↗")}</nav></footer></body></html>'''
@@ -93,7 +105,156 @@ def switcher():
 
 
 def home_intro():
-    return """<section class="intro wrap" aria-labelledby="intro-title"><div><p class="location">Software engineer · Barcelona</p><h1 id="intro-title">Apps <em>&amp;</em> automation.</h1></div><p>I’m Rasmus. I build mobile apps and help small teams automate everyday work, from answering a shopper’s question to preparing a shipment of steel.</p></section>"""
+    return """<header class="workshop-hero wrap"><div class="hero-copy"><p class="location">Software developer in Barcelona</p><h1>Rasmus <em>Lantz.</em></h1>
+<p>I make mobile apps and automate the work people repeat. I like figuring out why something feels awkward, sketching another way to do it and putting that idea in someone’s hands.</p>
+<nav class="hero-actions" aria-label="Explore my work"><a class="solid" href="#apps">Explore my apps ↓</a><a class="textlink" href="automation.html">See my automations →</a></nav></div>
+<figure class="workshop-art"><img src="assets/workbench.webp" width="1440" height="720" fetchpriority="high" alt="Illustration of a Barcelona route on a phone, a delivery note and a Raspberry Pi connected by a drawn line."></figure></header>"""
+
+
+def automation_overview():
+    return """<section class="automation-band" id="automation"><div class="wrap band-grid"><div><p class="section-label">Business automation</p><h2>Work I’ve <em>automated.</em></h2>
+<p>A steel supplier had to retype a quality certificate for every shipment. A two-person shop kept answering the same emails. These are the workflows I designed for the people doing that work.</p>
+<a class="light-link" href="automation.html">Explore all five automations →</a></div>
+<a class="delivery-print" href="automation.html#case-delivery"><span class="print-head">LLORCASA INOX <span aria-hidden="true">↗</span></span><strong>From certificate<br>to delivery note.</strong>
+<span class="print-flow"><span>Supplier PDF</span><i aria-hidden="true">→</i><span>n8n</span><i aria-hidden="true">→</i><span>Delivery note</span></span>
+<span class="print-foot"><b>15–20 min</b> manually <i aria-hidden="true">→</i> <b>under 2 min</b> automated</span></a></div></section>"""
+
+
+def career_overview():
+    return """<section class="wrap career-preview" id="experience"><div><h2>Career.</h2><p>My working week spans enterprise support and independent product development.</p>
+<a class="textlink" href="career.html">See my full timeline →</a></div><div class="current-list">
+<a href="career.html#computacenter"><small>Mar 2023 – Present</small><strong>Computacenter</strong><span>First Line Analyst ↗</span></a>
+<a href="career.html#independent"><small>Jun 2024 – Present</small><strong>Independent Developer</strong><span>Apps and tools ↗</span></a>
+</div></section>"""
+
+
+def automation_page():
+    index = "".join(link("#case-" + case["slug"], case["label"]) for case in cases)
+    articles = []
+    for case in cases:
+        stages = "".join(
+            f"<li><b>{escape(name)}</b><span>{escape(detail)}</span></li>"
+            for name, detail in case["steps"]
+        )
+        examples = ""
+        if "examples" in case:
+            examples = (
+                '<dl class="routing">'
+                + "".join(
+                    f"<div><dt>{escape(label)}</dt><dd>{escape(outcome)}</dd></div>"
+                    for label, outcome in case["examples"]
+                )
+                + "</dl>"
+            )
+        articles.append(f"""<article class="workflow-spread" id="case-{case["slug"]}"><header><p class="section-label">{escape(case["company"])}</p><h2>{escape(case["label"])}</h2><p class="workflow-sub">{escape(case["title"])}</p></header>
+<div class="workflow-copy"><p>{escape(case["context"])}</p><p>{escape(case["build"])}</p></div>
+<ol class="steps" aria-label="Workflow steps">{stages}</ol>{examples}
+<div class="case-result"><h3>Outcome</h3><p>{escape(case["result"])}</p></div><p class="stack-line">{escape(case["tools"])}</p></article>""")
+    return f"""<div class="wrap longform"><header class="page-intro">{link("index.html", "← Portfolio", "back")}<h1>Automation<em>.</em></h1>
+<p>Five systems I designed for real teams. Follow a supplier certificate, a customer request or a set of call notes from arrival to the person who needs the result.</p></header>
+<nav class="case-directory" aria-label="Jump to an automation">{index}</nav>{"".join(articles)}</div>"""
+
+
+def career_chart(records):
+    """Show overlapping roles at monthly resolution using their published dates."""
+    current = datetime.now(ZoneInfo("Europe/Madrid")).date()
+    months = [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec",
+    ]
+
+    def month_index(label):
+        if label == "Present":
+            return current.year * 12 + current.month - 1
+        month, year = label.split()
+        return int(year) * 12 + months.index(month)
+
+    ranges = []
+    for name, _, dates, _, _ in data["experience"]:
+        first, last = dates.split(" – ")
+        ranges.append(
+            (
+                name,
+                records[name][0],
+                month_index(first),
+                month_index(last) + 1,
+                last == "Present",
+                dates,
+            )
+        )
+    first_year = min(item[2] for item in ranges) // 12
+    start = first_year * 12
+    total = max(item[3] for item in ranges) - start
+    axis = "".join(
+        f'<span style="left:{(year * 12 - start) * 100 / total:.2f}%">{year}</span>'
+        for year in range(first_year, current.year + 1)
+    )
+    bars = []
+    for name, slug, first, last, ongoing, dates in ranges:
+        bars.append(
+            f'<a href="#{slug}" aria-label="{escape(name)}: {escape(dates)}"><span>{escape(name)}</span><i aria-hidden="true"><b class="{"ongoing" if ongoing else "finished"}" style="left:{(first - start) * 100 / total:.2f}%;width:{(last - first) * 100 / total:.2f}%"></b></i></a>'
+        )
+    return f'<figure class="career-chart"><figcaption>Work over time</figcaption><div class="chart-years" aria-hidden="true">{axis}</div>{"".join(bars)}</figure>'
+
+
+def career_page():
+    records = {
+        "Computacenter": (
+            "computacenter",
+            "automation.html#case-tickets",
+            "See the ticket drafting workflow",
+        ),
+        "Independent Developer": (
+            "independent",
+            "projects.html",
+            "Browse my seven released apps",
+        ),
+        "LLORCASA INOX": (
+            "llorcasa",
+            "automation.html#case-delivery",
+            "See the delivery note workflow",
+        ),
+        "Casa Puffy": (
+            "casa-puffy",
+            "automation.html#case-support",
+            "Explore email support at Casa Puffy",
+        ),
+        "Keystream Holding AB": ("keystream", None, None),
+    }
+    events = []
+    for name, role, dates, intro, bullets in data["experience"]:
+        slug, target, label = records[name]
+        proof = link(target, label + " →", "textlink") if target else ""
+        events.append(f'''<li class="timeline-stop" id="{slug}"><div class="timeline-date"><span>{escape(dates)}</span></div><div class="timeline-copy">
+<h2>{escape(name)}</h2><h3>{escape(role)}</h3>{f"<p>{escape(intro)}</p>" if intro else ""}
+<ul>{"".join("<li>" + escape(b) + "</li>" for b in bullets)}</ul>{proof}</div></li>''')
+    return f"""<div class="wrap longform"><header class="page-intro">{link("index.html", "← Portfolio", "back")}<h1>Career<em>.</em></h1>
+<p>I started by building a tool for iOS developers. Today I work in technical support, publish my own apps and bring what I learn from both into automation projects.</p></header>
+<nav class="case-directory" aria-label="On this page">{link("#timeline", "Experience")}{link("#education", "Education")}{link("#languages", "Languages")}{link("#skills", "Technical skills")}</nav>
+{career_chart(records)}
+<ol class="timeline" id="timeline" aria-label="Professional experience, ongoing roles first">{"".join(events)}</ol>{education()}</div>"""
+
+
+def education():
+    groups = "".join(
+        f"<div><dt>{escape(name)}</dt><dd>{escape(items)}</dd></div>"
+        for name, items in data["tools"]
+    )
+    return f"""<div class="background-sections"><section id="education"><h2>Education.</h2><div class="ledger"><article>
+<span>Sep 2024 – Jun 2028 expected</span><h3>Mid Sweden University</h3><p>Software Engineering · 180 ECTS. My degree is fully online and compatible with full-time work. Coursework includes object-oriented and reactive programming in Java.</p></article><article>
+<span>Jun 2023</span><h3>Stanford University</h3><p>Code in Place (CS106A), certificate of completion. Python, data structures and a final project.</p></article></div></section>
+<section id="languages"><h2>Languages.</h2><dl class="skill-ledger"><div><dt>Native</dt><dd>Swedish and Spanish</dd></div><div><dt>Fluent</dt><dd>English and Catalan</dd></div></dl></section>
+<section id="skills"><h2>Technical skills.</h2><dl class="skill-ledger">{groups}</dl></section></div>"""
 
 
 def app_collection():
@@ -103,52 +264,9 @@ def app_collection():
 <span class="slide-position" aria-hidden="true">1 / 7</span>
 <button type="button" class="next-slide" aria-label="Next app">→</button></div>"""
     return f"""<section class="wrap collection" id="apps" aria-label="Featured apps">
+<header class="apps-heading"><h2>Independent apps.</h2><p>Seven App Store releases, from road trips to exam practice.</p></header>
 <div class="show-window">{controls}<div class="stage">{"".join(stage(a, i == 0) for i, a in enumerate(apps))}</div></div>{switcher()}
 <div class="shelf-links">{link("projects.html", "Browse all seven apps →", "textlink")}{link(store, "App Store portfolio ↗", "quietlink")}</div></section>"""
-
-
-def route_examples(c):
-    if "examples" not in c:
-        return ""
-    options = []
-    for i, (label, outcome) in enumerate(c["examples"]):
-        key = f"{c['slug']}-example-{i}"
-        options.append(
-            f'<label><input type="radio" name="{c["slug"]}-examples" aria-describedby="{key}" {"checked" if i == 0 else ""}>'
-            f'{escape(label)}</label><p id="{key}">{escape(outcome)}</p>'
-        )
-    return (
-        '<fieldset class="routes"><legend>Try an example request</legend><div>'
-        + "".join(options)
-        + "</div></fieldset>"
-    )
-
-
-def flow_panel(c, i):
-    tabid = "case-" + c["slug"]
-    steps = "".join(
-        f"<li><strong>{escape(name)}</strong><span>{escape(detail)}</span></li>"
-        for name, detail in c["steps"]
-    )
-    measure = (
-        f'<div class="measure"><b>{escape(c["metric"])}</b><span>{escape(c["unit"])}</span></div>'
-        if c["metric"]
-        else ""
-    )
-    if "before" in c:
-        measure = f'<figure class="times"><figcaption>Time per delivery note</figcaption><div>Manual preparation<strong>{escape(c["before"])}</strong></div><i class="manual-bar" aria-hidden="true"></i><div>Automated run<strong>{escape(c["after"])}</strong></div><i class="automated-bar" aria-hidden="true"></i></figure>'
-    return f'''<details class="case" id="{tabid}" name="casebook" {"open" if i == 0 else ""}><summary><span class="case-owner">{escape(c["company"])}</span><span>{escape(c["label"])}</span><i aria-hidden="true"></i></summary><div class="case-body">
-<div class="case-main"><h3>{escape(c["title"])}</h3><p>{escape(c["context"])}</p><p>{escape(c["build"])}</p>
-<h4>What changed</h4><p>{escape(c["result"])}</p><p class="tech">{escape(c["tools"])}</p></div>
-<div class="flow">{measure}<h4>How it works</h4><ol>{steps}</ol>{route_examples(c)}</div></div></details>'''
-
-
-def workflows():
-    return (
-        '<section class="workflows" id="automation"><div class="wrap workflow-inner"><header class="section-head"><div><p class="section-label">Client work</p><h2>Inside the workflows.</h2></div><p>Five systems I built for document handling, commerce and technical support.</p></header>'
-        + "".join(flow_panel(c, i) for i, c in enumerate(cases))
-        + "</div></section>"
-    )
 
 
 def tools_section():
@@ -157,28 +275,6 @@ def tools_section():
 <div class="tools-grid"><article><figure><img src="assets/pinshift.webp" loading="lazy" alt="PinShift running on macOS with a test coordinate selected"></figure><h3>{pin[0]}</h3><p>{escape(pin[2])}</p><p class="tech">{escape(pin[3])}</p>{link("https://pinshift.pages.dev/", "Visit PinShift ↗", "textlink")}</article>
 <article><figure><img src="assets/raspberry-pi.webp" loading="lazy" alt="Illustrative rendering of a Raspberry Pi with power and Ethernet connected"><figcaption>Illustration of the hardware</figcaption></figure>
 <h3>n8n on a Raspberry Pi</h3><p>{escape(infra[2])} The workflows run on the server while I manage it remotely through Tailscale.</p><p class="tech">{escape(infra[3])}</p></article></div></section>"""
-
-
-def experience():
-    entries = []
-    for name, role, when, intro, bullets in data["experience"]:
-        entries.append(
-            f'<details class="job"><summary><span>{escape(when)}</span><strong>{escape(name)}</strong><small>{escape(role)}</small><i aria-hidden="true"></i></summary><div>{("<p>" + escape(intro) + "</p>") if intro else ""}<ul>'
-            + "".join("<li>" + escape(b) + "</li>" for b in bullets)
-            + "</ul></div></details>"
-        )
-    return (
-        '<section class="wrap block" id="experience"><header class="section-head"><h2>Experience.</h2><p>Alongside these roles, I’ve designed, released and supported independent products since June 2024.</p></header>'
-        + "".join(entries)
-        + "</section>"
-    )
-
-
-def education():
-    skills = "".join(
-        "<dt>" + escape(k) + "</dt><dd>" + escape(v) + "</dd>" for k, v in data["tools"]
-    )
-    return f"""<section class="wrap block ed" id="education"><div><h2>Education & languages.</h2><dl><dt>Mid Sweden University</dt><dd>Software Engineering, 180 ECTS · Sep 2024 – Jun 2028 expected. My degree is fully online and compatible with full-time work. Coursework includes object-oriented and reactive programming in Java.</dd><dt>Stanford University</dt><dd>Code in Place (CS106A), certificate of completion, June 2023. Python, data structures and a final project.</dd><dt>Languages</dt><dd>Swedish and Spanish (native). English and Catalan (fluent).</dd></dl></div><div><h2>Technical skills.</h2><dl>{skills}</dl></div></section>"""
 
 
 def image_series(a):
@@ -227,7 +323,7 @@ def library():
     for a in apps:
         sample = "".join(picture(a, n, eager=True) for n in a["hero"])
         cards.append(
-            f'''<a class="catalog-card visual-{a["slug"]}" href="{path_to_app(a)}"><div class="catalog-art cover-photo visual-{a["slug"]}">{sample}</div><div class="catalog-name">{picture(a, 0)}<div><h2 class="wordmark">{a["name"]}</h2><p>{escape(a["subtitle"])}</p></div><span aria-hidden="true">↗</span></div></a>'''
+            f'''<a class="catalog-card visual-{a["slug"]}" href="{path_to_app(a)}"><div class="catalog-art cover-photo visual-{a["slug"]}">{sample}</div><div class="catalog-name">{picture(a, 0)}<div><h2 class="wordmark">{a["name"]}</h2><p>{escape(a["subtitle"])}</p></div><span aria-hidden="true">↗</span></div><p class="catalog-description">{escape(a["cover"])}</p></a>'''
         )
     return (
         '<section class="wrap library"><header>'
@@ -242,10 +338,9 @@ def render():
     home = (
         home_intro()
         + app_collection()
-        + workflows()
+        + automation_overview()
+        + career_overview()
         + tools_section()
-        + experience()
-        + education()
     )
     (root / "index.html").write_text(
         shell(
@@ -262,24 +357,40 @@ def render():
             path="projects.html",
         )
     )
+    (root / "automation.html").write_text(
+        shell(
+            "Automation | Rasmus Lantz",
+            "Five automation case studies in industrial documents, e-commerce and IT support.",
+            automation_page(),
+            path="automation.html",
+        )
+    )
+    (root / "career.html").write_text(
+        shell(
+            "Career | Rasmus Lantz",
+            "Professional timeline, independent development, education, languages and technical skills.",
+            career_page(),
+            path="career.html",
+        )
+    )
     for i, a in enumerate(apps):
         (root / path_to_app(a)).write_text(detail(a, apps[(i + 1) % len(apps)]))
     routes = {
-        "case-studies": "automation",
-        "automation": "automation",
-        "engineering": "tools",
-        "results": "apps",
-        "experience": "experience",
-        "now": "experience",
-        "hobbies": "apps",
-        "contact": "contact",
+        "case-studies": "automation.html",
+        "engineering": "index.html#tools",
+        "results": "projects.html",
+        "experience": "career.html",
+        "now": "career.html",
+        "hobbies": "projects.html",
+        "contact": "index.html#contact",
     }
-    for page, section in routes.items():
-        dest = "index.html#" + section
+    for page, dest in routes.items():
         (root / f"{page}.html").write_text(
-            f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Rasmus Lantz · Portfolio</title><link rel="canonical" href="{site}"><meta http-equiv="refresh" content="0;url={dest}"></head><body><p><a href="{dest}">Continue to the portfolio</a></p></body></html>\n'
+            f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Rasmus Lantz · Portfolio</title><link rel="canonical" href="{site}{dest}"><meta http-equiv="refresh" content="0;url={dest}"></head><body><p><a href="{dest}">Continue to the portfolio</a></p></body></html>\n'
         )
-    pages = ["", "projects.html"] + [path_to_app(a) for a in apps]
+    pages = ["", "projects.html", "automation.html", "career.html"] + [
+        path_to_app(a) for a in apps
+    ]
     (root / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{site}{page}</loc></url>\n" for page in pages)

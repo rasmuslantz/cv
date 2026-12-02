@@ -6,7 +6,7 @@ I build mobile apps and automate support and document workflows for small teams.
 
 ## Portfolio
 
-Seven app pages tell the story behind each product, show its released features and document its engineering decisions. The galleries contain 54 product screenshots. The six new photographic backgrounds are generated illustrations. DriveSplit uses its existing campaign photo. Five automation case studies describe the original process, the steps I built and the outcome. The hardware illustration represents the type of Raspberry Pi I use.
+Seven app pages tell the story behind each product, show its released features and document its engineering decisions. The galleries contain 54 product screenshots. The six new photographic backgrounds are generated illustrations. DriveSplit uses its existing campaign photo. [Five automation case studies](https://rasmuslantz.github.io/cv/automation.html) describe the original process, the steps I built and the outcome. The hardware illustration represents the type of Raspberry Pi I use. [Career](https://rasmuslantz.github.io/cv/career.html) shows my parallel roles, education, languages and technical skills.
 
 ## Maintaining the site
 
@@ -14,4 +14,4 @@ Edit `source/portfolio.json` for the apps, skills and experience, or `source/wor
 
 `source/app-store-assets.json` records the release, listing artwork and product-site media used for each app. The public CV omits my phone number.
 
-The RL monogram is available as [SVG](favicon.svg) and [PNG](assets/rasmus-lantz-rl.png). The portfolio cover uses a generated illustration and the App Store and Google Play symbols from [Font Awesome Free](https://fontawesome.com/), © Fonticons, Inc., used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The RL monogram is available as [SVG](favicon.svg) and [PNG](assets/rasmus-lantz-rl.png). The wordless workbench illustration brings together the Barcelona route planner, an industrial delivery note and the Raspberry Pi I use to run workflows.

@@ -1,3 +1,10 @@
+// Keep bookmarks to the former single-page portfolio usable.
+if (document.querySelector(".workshop-hero") && location.hash) {
+  const section = location.hash.slice(1);
+  if (section === "education") location.replace("career.html#education");
+  if (section.startsWith("case-")) location.replace("automation.html#" + encodeURIComponent(section));
+}
+
 const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const collection = document.querySelector(".collection");
 if (collection) setupSlideshow(collection);
@@ -275,4 +282,17 @@ function setupViewer(rail) {
     )
       viewer.close();
   });
+}
+
+const timelineStops = document.querySelectorAll(".timeline-stop");
+if (timelineStops.length && "IntersectionObserver" in window && !motion.matches) {
+  const timelineObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("on-screen");
+        timelineObserver.unobserve(entry.target);
+      }
+    }
+  }, { threshold: 0.12 });
+  timelineStops.forEach((stop) => timelineObserver.observe(stop));
 }
