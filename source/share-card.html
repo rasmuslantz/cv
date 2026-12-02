@@ -17,10 +17,8 @@
     h1 { font-size: 132px; line-height: .88; font-weight: 660; letter-spacing: -9px; margin: 0; }
     h1 em { display: block; font: italic 157px/.85 Instrument, Georgia, serif; letter-spacing: -7.5px; color: #ffbb85; margin-top: 6px; }
     main p { font-size: 42px; font-weight: 540; letter-spacing: -1.6px; margin: 30px 0 0; }
-    footer { bottom: 42px; display: flex; align-items: center; gap: 13px; font-size: 24px; font-weight: 530; color: #fff3da; }
-    footer b { font-weight: 680; padding: 2px 12px 4px; background: #ff9a57; color: #17213a; border-radius: 6px; }
-    footer i { display: block; background: #e6ad89; height: 2px; width: 39px; position: relative; }
-    footer i::after { content: ''; position: absolute; top: -3px; right: 0; height: 6px; width: 6px; border-right: 2px solid #e6ad89; border-top: 2px solid #e6ad89; transform: rotate(45deg); }
+    footer { bottom: 40px; display: flex; align-items: baseline; gap: 16px; font-size: 34px; font-weight: 580; letter-spacing: -.7px; color: #fff3da; }
+    footer span + span::before { content: "·"; margin-right: 16px; color: #ffbb85; }
 
     .bench { position: absolute; inset: 0; z-index: 1; background: url(share-workbench.webp) center / 100% 100% no-repeat; }
     .screen {
@@ -58,6 +56,6 @@
   <div class="bench" aria-hidden="true"></div>
   <header><img src="../assets/rl-icon.webp" alt=""><span>Barcelona</span></header>
   <main><h1>Rasmus<em>Lantz.</em></h1><p>App Developer · Automation</p></main>
-  <footer aria-label="Delivery note workflow"><span>Supplier email</span><i></i><b>n8n</b><i></i><span>Delivery note</span></footer>
+  <footer aria-label="Skills"><span>Swift</span><span>TypeScript</span><span>n8n</span></footer>
 </body>
 </html>

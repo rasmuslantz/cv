@@ -24,8 +24,8 @@ def link(href, label, cls=""):
 
 def shell(title, description, body, prefix="", path="", cover=None):
     if cover is None:
-        cover = "assets/portfolio-preview.jpg?card=app-library"
-        image_alt = "Rasmus Lantz, App Developer · Automation. A phone displaying BeMyV, COMU, DriveSplit, OpoCentro, Noelli, Neon Swipe and Rumbo beside an n8n workflow."
+        cover = "assets/portfolio-preview.jpg?card=skills"
+        image_alt = "Rasmus Lantz, App Developer · Automation. Swift, TypeScript and n8n, alongside the icons of my published apps."
         image_size = '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
     else:
         image_alt = escape(title.split("|")[0].strip() + " project cover", quote=True)
