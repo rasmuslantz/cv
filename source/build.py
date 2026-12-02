@@ -144,8 +144,8 @@ def automation_overview():
 def career_overview():
     return """<section class="wrap career-preview" id="experience"><div><h2>Career.</h2><p>My working week spans enterprise support and independent product development.</p>
 <a class="textlink" href="career.html">See my full timeline →</a></div><div class="current-list">
-<a href="career.html#computacenter"><small>Mar 2023 – Present</small><strong>Computacenter</strong><span>First Line Analyst ↗</span></a>
 <a href="career.html#independent"><small>Jun 2024 – Present</small><strong>Independent Developer</strong><span>Apps and tools ↗</span></a>
+<a href="career.html#computacenter"><small>Mar 2023 – Present</small><strong>Computacenter</strong><span>First Line Analyst ↗</span></a>
 </div></section>"""
 
 
@@ -437,7 +437,7 @@ def render():
     (root / "index.html").write_text(
         shell(
             "Rasmus Lantz | Apps & automation",
-            "Mobile apps, business automation and developer tools by Rasmus Lantz in Barcelona.",
+            "I build mobile apps and web tools, and help small teams automate repetitive work. Explore my projects, from the first idea to the decisions I made after launch.",
             home,
         )
     )
