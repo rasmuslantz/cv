@@ -343,7 +343,7 @@ def education():
         ]
     )
     return f"""<div class="background-sections"><section id="education"><h2>Education.</h2><div class="ledger"><article>
-{work_icon("cap")}<div><span>Sep 2024 – Jun 2028 expected</span><h3>Mid Sweden University</h3><p>Software Engineering · 180 ECTS. My degree is fully online and compatible with full-time work. Coursework includes object-oriented and reactive programming in Java.</p></div></article><article>
+{work_icon("cap")}<div><span>Sep 2024 – Jun 2027 expected</span><h3>Mid Sweden University</h3><p>Software Engineering · 180 ECTS. My degree is fully online and compatible with full-time work. Coursework includes object-oriented and reactive programming in Java.</p></div></article><article>
 {work_icon("terminal")}<div><span>Jun 2023</span><h3>Stanford University</h3><p>Code in Place (CS106A), certificate of completion. Python, data structures and a final project.</p></div></article></div></section>
 <section id="languages"><h2>Languages.</h2><dl class="language-list">{languages}</dl></section>
 <section id="skills"><h2>Technical skills.</h2><dl class="skill-ledger">{groups}</dl></section></div>"""
