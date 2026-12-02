@@ -30,6 +30,9 @@ def shell(title, description, body, prefix="", path="", cover=None):
     else:
         image_alt = escape(title.split("|")[0].strip() + " project cover", quote=True)
         image_size = ""
+    page_assets = ""
+    if path in ("automation.html", "career.html"):
+        page_assets = '<link rel="stylesheet" href="work-pages.css"><script defer src="work-pages.js"></script>'
     home = prefix + "index.html"
     nav_items = [
         ("projects.html", "Apps"),
@@ -53,7 +56,7 @@ def shell(title, description, body, prefix="", path="", cover=None):
 <meta property="og:type" content="website"><meta property="og:url" content="{site}{path}">
 <meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(description, quote=True)}"><meta property="og:image" content="{site}{cover}">
 <meta property="og:image:alt" content="{image_alt}">{image_size}<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{site}{cover}"><meta name="twitter:image:alt" content="{image_alt}">
-<link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg?brand=studio"><link rel="apple-touch-icon" href="{prefix}assets/rasmus-lantz-rl.png?brand=studio"><link rel="stylesheet" href="{prefix}styles.css?v=studio"><script defer src="{prefix}script.js?v=studio"></script></head><body>
+<link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg?brand=studio"><link rel="apple-touch-icon" href="{prefix}assets/rasmus-lantz-rl.png?brand=studio"><link rel="stylesheet" href="{prefix}styles.css?v=studio"><script defer src="{prefix}script.js?v=studio"></script>{page_assets}</head><body>
 <a class="skip" href="#main">Skip to content</a><header class="mast wrap"><a class="brand" href="{home}"><img class="monogram" src="{prefix}assets/rl-icon.webp" width="38" height="38" alt=""><span class="brand-name">Rasmus Lantz</span></a>
 <nav aria-label="Main navigation">{nav}<a class="cv" href="{prefix}Rasmus_Lantz_CV.pdf" download="Rasmus_Lantz_CV.pdf" aria-label="Download CV (PDF)">CV ↓</a></nav></header>
 <main id="main">{body}</main>
@@ -148,13 +151,51 @@ def career_overview():
 </div></section>"""
 
 
+def work_icon(name):
+    return f'<svg class="work-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/work-icons.svg#{name}"></use></svg>'
+
+
+def object_image(name, eager=False):
+    return f'<img class="work-object" src="assets/objects/{name}.webp" width="294" height="261" alt="" loading="{"eager" if eager else "lazy"}">'
+
+
+def flow_diagram(case):
+    icons = {
+        "delivery": ("mail", "fields", "rules", "send"),
+        "support": ("mail", "branch", "box", "person"),
+        "instagram": ("chat", "fields", "link", "chart"),
+        "affiliates": ("fields", "person", "tag", "wallet"),
+        "tickets": ("call", "book", "ticket", "person"),
+    }
+    branches = case["slug"] == "support"
+    nodes = []
+    for i, ((name, detail), icon) in enumerate(
+        zip(case["steps"], icons[case["slug"]], strict=True)
+    ):
+        hop = min(i, 2) if branches else i
+        nodes.append(
+            f'<li class="flow-node" style="--hop:{hop}"><span class="flow-port">{work_icon(icon)}</span><div><b>{escape(name)}</b><span>{escape(detail)}</span></div></li>'
+        )
+    if branches:
+        paths = (
+            "".join(nodes[:2])
+            + '<li class="flow-fork"><ul aria-label="Possible outcomes">'
+            + "".join(nodes[2:])
+            + "</ul></li>"
+        )
+    else:
+        paths = "".join(nodes)
+    return f'''<figure class="flow-diagram {"has-fork" if branches else ""}"><figcaption><span>Workflow</span><button type="button" class="flow-replay" hidden>{work_icon("play")}Trace workflow</button></figcaption>
+<ol class="flow-path" aria-label="{escape(case["label"])} workflow">{paths}</ol></figure>'''
+
+
 def automation_page():
-    index = "".join(link("#case-" + case["slug"], case["label"]) for case in cases)
+    directory = []
     articles = []
     for case in cases:
-        stages = "".join(
-            f"<li><b>{escape(name)}</b><span>{escape(detail)}</span></li>"
-            for name, detail in case["steps"]
+        slug = case["slug"]
+        directory.append(
+            f'<a href="#case-{slug}">{object_image(slug, eager=True)}<span>{escape(case["label"])}</span><small>{escape(case["company"])}</small>{work_icon("down")}</a>'
         )
         examples = ""
         if "examples" in case:
@@ -166,13 +207,16 @@ def automation_page():
                 )
                 + "</dl>"
             )
-        articles.append(f"""<article class="workflow-spread" id="case-{case["slug"]}"><header><p class="section-label">{escape(case["company"])}</p><h2>{escape(case["label"])}</h2><p class="workflow-sub">{escape(case["title"])}</p></header>
+        metric = ""
+        if case["metric"]:
+            metric = f'<div class="outcome-figure"><strong>{escape(case["metric"])}</strong><span>{escape(case["unit"])}</span></div>'
+        articles.append(f"""<article class="workflow-spread" id="case-{slug}"><header><p class="section-label">{escape(case["company"])}</p><h2>{escape(case["label"])}</h2><p class="workflow-sub">{escape(case["title"])}</p></header>
 <div class="workflow-copy"><p>{escape(case["context"])}</p><p>{escape(case["build"])}</p></div>
-<ol class="steps" aria-label="Workflow steps">{stages}</ol>{examples}
-<div class="case-result"><h3>Outcome</h3><p>{escape(case["result"])}</p></div><p class="stack-line">{escape(case["tools"])}</p></article>""")
-    return f"""<div class="wrap longform"><header class="page-intro">{link("index.html", "← Portfolio", "back")}<h1>Automation<em>.</em></h1>
+{flow_diagram(case)}{examples}
+<div class="case-result">{metric}<div><h3>Outcome</h3><p>{escape(case["result"])}</p></div></div><p class="stack-line">{escape(case["tools"])}</p></article>""")
+    return f"""<div class="wrap longform work-cases"><header class="page-intro"><div>{link("index.html", "← Portfolio", "back")}<h1>Automation<em>.</em></h1></div>
 <p>Five systems I designed for real teams. Follow a supplier certificate, a customer request or a set of call notes from arrival to the person who needs the result.</p></header>
-<nav class="case-directory" aria-label="Jump to an automation">{index}</nav>{"".join(articles)}</div>"""
+<nav class="object-directory" aria-label="Jump to an automation">{"".join(directory)}</nav>{"".join(articles)}</div>"""
 
 
 def career_chart(records):
@@ -224,7 +268,24 @@ def career_chart(records):
         bars.append(
             f'<a href="#{slug}" aria-label="{escape(name)}: {escape(dates)}"><span>{escape(name)}</span><i aria-hidden="true"><b class="{"ongoing" if ongoing else "finished"}" style="left:{(first - start) * 100 / total:.2f}%;width:{(last - first) * 100 / total:.2f}%"></b></i></a>'
         )
-    return f'<figure class="career-chart"><figcaption>Work over time</figcaption><div class="chart-years" aria-hidden="true">{axis}</div>{"".join(bars)}</figure>'
+    return f'<figure class="career-chart"><figcaption>Work over time <small><i class="legend-live"></i>Ongoing <i class="legend-past"></i>Completed</small></figcaption><div class="chart-years" aria-hidden="true">{axis}</div>{"".join(bars)}</figure>'
+
+
+def role_detail_art(slug):
+    objects = {
+        "computacenter": "tickets",
+        "llorcasa": "delivery",
+        "casa-puffy": "support",
+        "keystream": "keystream",
+    }
+    if slug != "independent":
+        return object_image(objects[slug])
+    selected = ["bemyv", "drivesplit", "opocentro"]
+    icons = "".join(
+        f'<img src="assets/apps/{name}-0.webp" width="56" height="56" alt="" loading="lazy">'
+        for name in selected
+    )
+    return f'<div class="role-apps" aria-hidden="true">{icons}</div>'
 
 
 def career_page():
@@ -237,7 +298,7 @@ def career_page():
         "Independent Developer": (
             "independent",
             "projects.html",
-            "Browse my seven released apps",
+            "Browse my published apps",
         ),
         "LLORCASA INOX": (
             "llorcasa",
@@ -255,25 +316,38 @@ def career_page():
     for name, role, dates, intro, bullets in data["experience"]:
         slug, target, label = records[name]
         proof = link(target, label + " →", "textlink") if target else ""
-        events.append(f'''<li class="timeline-stop" id="{slug}"><div class="timeline-date"><span>{escape(dates)}</span></div><div class="timeline-copy">
+        events.append(f'''<li class="timeline-stop" id="{slug}"><div class="timeline-date">{role_detail_art(slug)}<span>{escape(dates)}</span></div><div class="timeline-copy">
 <h2>{escape(name)}</h2><h3>{escape(role)}</h3>{f"<p>{escape(intro)}</p>" if intro else ""}
 <ul>{"".join("<li>" + escape(b) + "</li>" for b in bullets)}</ul>{proof}</div></li>''')
-    return f"""<div class="wrap longform"><header class="page-intro">{link("index.html", "← Portfolio", "back")}<h1>Career<em>.</em></h1>
-<p>I started by building a tool for iOS developers. Today I work in technical support, publish my own apps and bring what I learn from both into automation projects.</p></header>
+    return f"""<div class="wrap longform work-career"><div class="career-opening"><header class="page-intro">{link("index.html", "← Portfolio", "back")}<h1>Career<em>.</em></h1>
+<p>I started by building a tool for iOS developers. Today I work in technical support, publish my own apps and bring what I learn from both into automation projects.</p></header>{career_chart(records)}</div>
 <nav class="case-directory" aria-label="On this page">{link("#timeline", "Experience")}{link("#education", "Education")}{link("#languages", "Languages")}{link("#skills", "Technical skills")}</nav>
-{career_chart(records)}
 <ol class="timeline" id="timeline" aria-label="Professional experience, ongoing roles first">{"".join(events)}</ol>{education()}</div>"""
 
 
 def education():
+    skill_icons = {
+        "Development": "code",
+        "Backend & automation": "network",
+        "Engineering tools": "tools",
+    }
     groups = "".join(
-        f"<div><dt>{escape(name)}</dt><dd>{escape(items)}</dd></div>"
+        f"<div><dt>{work_icon(skill_icons[name])}{escape(name)}</dt><dd>{escape(items)}</dd></div>"
         for name, items in data["tools"]
     )
+    languages = "".join(
+        f'<div><dt><span aria-hidden="true">{code}</span>{name}</dt><dd>{level}</dd></div>'
+        for code, name, level in [
+            ("SV", "Swedish", "Native"),
+            ("ES", "Spanish", "Native"),
+            ("EN", "English", "Fluent"),
+            ("CA", "Catalan", "Fluent"),
+        ]
+    )
     return f"""<div class="background-sections"><section id="education"><h2>Education.</h2><div class="ledger"><article>
-<span>Sep 2024 – Jun 2028 expected</span><h3>Mid Sweden University</h3><p>Software Engineering · 180 ECTS. My degree is fully online and compatible with full-time work. Coursework includes object-oriented and reactive programming in Java.</p></article><article>
-<span>Jun 2023</span><h3>Stanford University</h3><p>Code in Place (CS106A), certificate of completion. Python, data structures and a final project.</p></article></div></section>
-<section id="languages"><h2>Languages.</h2><dl class="skill-ledger"><div><dt>Native</dt><dd>Swedish and Spanish</dd></div><div><dt>Fluent</dt><dd>English and Catalan</dd></div></dl></section>
+{work_icon("cap")}<div><span>Sep 2024 – Jun 2028 expected</span><h3>Mid Sweden University</h3><p>Software Engineering · 180 ECTS. My degree is fully online and compatible with full-time work. Coursework includes object-oriented and reactive programming in Java.</p></div></article><article>
+{work_icon("terminal")}<div><span>Jun 2023</span><h3>Stanford University</h3><p>Code in Place (CS106A), certificate of completion. Python, data structures and a final project.</p></div></article></div></section>
+<section id="languages"><h2>Languages.</h2><dl class="language-list">{languages}</dl></section>
 <section id="skills"><h2>Technical skills.</h2><dl class="skill-ledger">{groups}</dl></section></div>"""
 
 
