@@ -7,7 +7,7 @@
   "theme_color": "#fcfaf4",
   "icons": [
     {
-      "src": "assets/rasmus-lantz-rl.png?brand=panot",
+      "src": "assets/rasmus-lantz-rl.png?brand=rl",
       "sizes": "512x512",
       "type": "image/png"
     }

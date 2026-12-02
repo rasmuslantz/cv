@@ -1,13 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <title>Rasmus Lantz</title>
-  <style>
-    .petals { fill: #c03a22; }
-    @media (prefers-color-scheme: dark) { .petals { fill: #ff8863; } }
-  </style>
-  <g class="petals">
-    <path d="M46 43L32 32C24 26 25 15 32 9C41 1 54 3 62 12C68 19 69 26 68 32L57 25C55 20 50 16 46 16C42 16 39 19 40 22C41 26 49 30 55 33Z" transform="rotate(0 50 50)"/>
-    <path d="M46 43L32 32C24 26 25 15 32 9C41 1 54 3 62 12C68 19 69 26 68 32L57 25C55 20 50 16 46 16C42 16 39 19 40 22C41 26 49 30 55 33Z" transform="rotate(90 50 50)"/>
-    <path d="M46 43L32 32C24 26 25 15 32 9C41 1 54 3 62 12C68 19 69 26 68 32L57 25C55 20 50 16 46 16C42 16 39 19 40 22C41 26 49 30 55 33Z" transform="rotate(180 50 50)"/>
-    <path d="M46 43L32 32C24 26 25 15 32 9C41 1 54 3 62 12C68 19 69 26 68 32L57 25C55 20 50 16 46 16C42 16 39 19 40 22C41 26 49 30 55 33Z" transform="rotate(270 50 50)"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>Rasmus Lantz</title><defs><clipPath id="tile"><rect width="64" height="64" rx="14"/></clipPath></defs><image width="64" height="64" clip-path="url(#tile)" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAABHVBMVEUHJYIMKYQAHH0AFntJXp6LlrmCj7aFkLV+i7Rjc6cqQpBrequHk7gZNIn//+369OS1usonQI6rscb///Du6uHr6N/28eMzS5REWpubpMD++ObS09VZa6RRZaECIX/BxM7w7OAiPI3MztPGyNGorsWTnbwAEXcWMolBVpoAC3RXaaJkdai9wc08U5mkq8Pl493d3NmZor4XM4c4T5dxgK15hrCwtcfO0NMSLoaOmbtNYqDW1tiXob67v812hLAnQpMoNnomMnMqNHIOKH/49+z437/3hRT/iA3ZeiP/oUH8fgL/kQmGWEkAH4r9yI37hhLg39v669P6ihr2gQ//jwa7bi8AIIhMYJ3/s07/hgDdex9+jrl+gqN+Vk0cLnrDjS0xAAACcElEQVRYw+1VaXuaQBCGId51QLGYouKRo1Kq9kpz9EiT9Exq09Oe9v//jO7OLmaRup/6wT4PL1+A3Rneeedl1jAyZMiQYT1hprG0pA8HaxkAcYxc0yawNnL5QgLFUpmloMXKtTxHVff9CqZhOzXKUKcnt6GrwbyOnp0Cek0wYRP5vYc3rNUZ+CafQQlmD76HLcO0CmyNXdiGlQnEJhZyRZ+H8KgOBF2kbL2+poJgQJtwa7su4HhIJHBnt9/z6a4Lq+OhRiT93k3WO4I1tEVYPbwlyeUtTQWRIHAbFh6CFq/cxu1wh9ZsHGkkgDEJjcVFgqAqiRd2WyL5RNvEOyJBOeSeA3ZZd+V3N+/JWsagaeJ9Ed+olBiiKCpVurLwCcQSRDoJHqBovepCsgXuhYKKb5dXN8GEhyitk4SHW0Gwj+SHfY0CxsGENpETfQHh5FYVap6Q4FBTAYxQ+b7MwMsYmwG0pQRHOh/vSddJC1PJjUePm8DWhAuwUTXkRDH/wsARm54MOxtt0X7fHgENg9jjjmUAGNKmy3JKCbAUAoRPJRuHxlHQlxLkquXaAsfPTk7PFAJDFH9eLeAsBzJDhalmxhIk8PzFy1evz5IScM8NrhSlWdCXEthKc4S+b84v3k6XJLDjRokY3kOHazCQjlJIuO/OLy9PExL4ZJq4UeZ7mm4eM6/R76XH3IePnz5/mSkEvro0MicH8YuOK+3cDCM3NWndb98vfpyof9Iox0d2obloTkBTvFA8POKzXqIo8fPXfD7/PVMSxCeK0lzxhv3V6dOGvZxNp0YSqXNLOdpMzYGXYR2xDu35dxzWoZoM/w/+AP3pTztDnECPAAAAAElFTkSuQmCC"/></svg>

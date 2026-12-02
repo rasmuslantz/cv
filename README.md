@@ -14,4 +14,4 @@ Edit `source/portfolio.json` for the apps, skills and experience, or `source/wor
 
 `source/app-store-assets.json` records the release, listing artwork and product-site media used for each app. The public CV omits my phone number.
 
-The [portfolio symbol](favicon.svg) reinterprets a Barcelona pavement flower as four interlocking links. A [home-screen icon](assets/rasmus-lantz-rl.png) uses the same mark. The homepage cycles through actual screens from COMU, DriveSplit and OpoCentro. The [sharing card](assets/portfolio-preview.jpg) pairs a real DriveSplit screen with the supplier email workflow on an illustrated patch panel. Its editable layout is in [source/share-card.html](source/share-card.html).
+The [RL monogram](assets/rasmus-lantz-rl.png) is used in the header, browser tab and home-screen icon. The homepage cycles through actual screens from COMU, DriveSplit and OpoCentro. The [sharing card](assets/portfolio-preview.jpg) shows the original published app icons together on a phone, alongside the supplier email workflow. Its editable layout is in [source/share-card.html](source/share-card.html).

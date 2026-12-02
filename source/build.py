@@ -24,8 +24,8 @@ def link(href, label, cls=""):
 
 def shell(title, description, body, prefix="", path="", cover=None):
     if cover is None:
-        cover = "assets/portfolio-preview.jpg?card=patchboard"
-        image_alt = "Rasmus Lantz, App Developer · Automation. A DriveSplit route and a supplier email to delivery note workflow on a cobalt patch panel."
+        cover = "assets/portfolio-preview.jpg?card=app-library"
+        image_alt = "Rasmus Lantz, App Developer · Automation. A phone displaying BeMyV, COMU, DriveSplit, OpoCentro, Noelli, Neon Swipe and Rumbo beside an n8n workflow."
         image_size = '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
     else:
         image_alt = escape(title.split("|")[0].strip() + " project cover", quote=True)
@@ -56,8 +56,8 @@ def shell(title, description, body, prefix="", path="", cover=None):
 <meta property="og:type" content="website"><meta property="og:url" content="{site}{path}">
 <meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(description, quote=True)}"><meta property="og:image" content="{site}{cover}">
 <meta property="og:image:alt" content="{image_alt}">{image_size}<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{site}{cover}"><meta name="twitter:image:alt" content="{image_alt}">
-<link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg?brand=panot"><link rel="manifest" href="{prefix}site.webmanifest?brand=panot"><link rel="apple-touch-icon" href="{prefix}assets/rasmus-lantz-rl.png?brand=panot"><link rel="stylesheet" href="{prefix}styles.css?v=panot"><script defer src="{prefix}script.js?v=studio"></script>{page_assets}</head><body>
-<a class="skip" href="#main">Skip to content</a><header class="mast wrap"><a class="brand" href="{home}"><img class="brand-symbol" src="{prefix}favicon.svg?brand=panot" width="38" height="38" alt=""><span class="brand-name">Rasmus Lantz</span></a>
+<link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg?brand=rl"><link rel="manifest" href="{prefix}site.webmanifest?brand=rl"><link rel="apple-touch-icon" href="{prefix}assets/rasmus-lantz-rl.png?brand=rl"><link rel="stylesheet" href="{prefix}styles.css?v=rl"><script defer src="{prefix}script.js?v=studio"></script>{page_assets}</head><body>
+<a class="skip" href="#main">Skip to content</a><header class="mast wrap"><a class="brand" href="{home}"><img class="brand-symbol" src="{prefix}assets/rl-icon.webp?brand=rl" width="38" height="38" alt=""><span class="brand-name">Rasmus Lantz</span></a>
 <nav aria-label="Main navigation">{nav}<a class="cv" href="{prefix}Rasmus_Lantz_CV.pdf" download="Rasmus_Lantz_CV.pdf" aria-label="Download CV (PDF)">CV ↓</a></nav></header>
 <main id="main">{body}</main>
 <footer class="wrap footer" id="contact"><div><h2>Get in touch</h2>{link(mail, "rasmus.lantz@gmail.com")}</div><nav aria-label="External profiles">{link(github, "GitHub ↗")}{link(linkedin, "LinkedIn ↗")}{link(store, "App Store ↗")}</nav></footer></body></html>'''

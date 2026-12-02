@@ -139,6 +139,7 @@ summary:focus-visible,
   font-size: 1.12rem;
 }
 .brand-symbol {
+  border-radius: 23%;
   display: block;
   flex: none;
   width: 38px;

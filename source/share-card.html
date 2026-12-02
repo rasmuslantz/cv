@@ -8,10 +8,10 @@
     @font-face { font-family: Instrument; src: url(../assets/fonts/instrument-serif-italic.woff2); font-style: italic; }
     * { box-sizing: border-box; }
     html, body { width: 1200px; height: 630px; margin: 0; overflow: hidden; }
-    body { position: relative; font-family: DM, sans-serif; color: #fff6dd; background: #092767 url(share-workbench.webp) center / cover no-repeat; }
-    header, main, footer { position: absolute; left: 56px; }
+    body { position: relative; font-family: DM, sans-serif; color: #fff6dd; background: #0c2770; }
+    header, main, footer { z-index: 2; position: absolute; left: 56px; }
     header { top: 46px; display: flex; align-items: center; gap: 16px; }
-    header img { width: 62px; height: 62px; filter: brightness(0) invert(93%) sepia(22%) saturate(650%) hue-rotate(304deg) brightness(114%); }
+    header img { width: 66px; height: 66px; border-radius: 15px; outline: 1.5px solid #ffffff68; }
     header span { font-size: 24px; font-weight: 530; letter-spacing: -.5px; }
     main { top: 143px; }
     h1 { font-size: 132px; line-height: .88; font-weight: 660; letter-spacing: -9px; margin: 0; }
@@ -21,10 +21,42 @@
     footer b { font-weight: 680; padding: 2px 12px 4px; background: #ff9a57; color: #17213a; border-radius: 6px; }
     footer i { display: block; background: #e6ad89; height: 2px; width: 39px; position: relative; }
     footer i::after { content: ''; position: absolute; top: -3px; right: 0; height: 6px; width: 6px; border-right: 2px solid #e6ad89; border-top: 2px solid #e6ad89; transform: rotate(45deg); }
+
+    .bench { position: absolute; inset: 0; z-index: 1; background: url(share-workbench.webp) center / 100% 100% no-repeat; }
+    .screen {
+      position: absolute; inset: 0 auto auto 0; width: 500px; height: 1080px; overflow: hidden;
+      transform-origin: 0 0; transform: matrix3d(0.4844792763, 0.06282350518, 0, 3.265075921e-06, -0.02774011507, 0.5018040978, 0, 3.876868549e-05, 0, 0, 1, 0, 737.8893064, 14.34067819, 0, 1);
+      background: linear-gradient(160deg, #fff8f1 0%, #f9f4ed 60%, #efe8e0 100%); color: #172436;
+      padding: 82px 36px 34px;
+    }
+    .island { position: absolute; width: 107px; height: 29px; left: 50%; top: 16px; transform: translateX(-50%); background: #101318; border-radius: 30px; }
+    .screen h2 { margin: 0 0 19px; font-size: 64px; line-height: 1.02; letter-spacing: -3.4px; font-weight: 720; }
+    .launchers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 27px 19px; list-style: none; padding: 0; margin: 0; }
+    .launchers li { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .launchers img { height: 135px; width: 135px; border-radius: 30px; box-shadow: 0 4px 10px #24162419; }
+    .launchers span { font-size: 30px; font-weight: 620; line-height: 1.1; letter-spacing: -.8px; white-space: nowrap; }
+    .launchers li:first-child { grid-column: 1 / -1; flex-direction: row; gap: 22px; background: #f8d7e3; border: 1px solid #efb9cd; border-radius: 32px; padding: 15px 20px; margin-bottom: 3px; }
+    .launchers li:first-child img { height: 117px; width: 117px; border-radius: 27px; }
+    .launchers li:first-child span { font-size: 41px; font-weight: 670; }
+    .home-bar { position: absolute; bottom: 17px; left: 50%; width: 132px; height: 6px; background: #3a4045; border-radius: 10px; transform: translateX(-50%); }
   </style>
 </head>
 <body>
-  <header><img src="../favicon.svg" alt=""><span>Barcelona</span></header>
+  <section class="screen" aria-label="Published apps">
+    <i class="island" aria-hidden="true"></i><h2>My apps</h2>
+    <ul class="launchers">
+        <li><img src="../assets/apps/bemyv-0.webp" alt=""><span>BeMyV</span></li>
+        <li><img src="../assets/apps/comu-0.webp" alt=""><span>COMU</span></li>
+        <li><img src="../assets/apps/drivesplit-0.webp" alt=""><span>DriveSplit</span></li>
+        <li><img src="../assets/apps/opocentro-0.webp" alt=""><span>OpoCentro</span></li>
+        <li><img src="../assets/apps/noelli-0.webp" alt=""><span>Noelli</span></li>
+        <li><img src="../assets/apps/neon-swipe-0.webp" alt=""><span>Neon Swipe</span></li>
+        <li><img src="../assets/apps/rumbo-0.webp" alt=""><span>Rumbo</span></li>
+    </ul>
+    <i class="home-bar" aria-hidden="true"></i>
+  </section>
+  <div class="bench" aria-hidden="true"></div>
+  <header><img src="../assets/rl-icon.webp" alt=""><span>Barcelona</span></header>
   <main><h1>Rasmus<em>Lantz.</em></h1><p>App Developer · Automation</p></main>
   <footer aria-label="Delivery note workflow"><span>Supplier email</span><i></i><b>n8n</b><i></i><span>Delivery note</span></footer>
 </body>
