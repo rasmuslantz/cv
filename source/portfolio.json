@@ -259,20 +259,20 @@
       "Independent Developer",
       "Apps, developer tools and automation",
       "Jun 2024 – Present",
-      "I take my own mobile apps from the first working screen to App Store release. I design the interfaces, write the app and backend code, and handle testing, purchases and updates.",
+      "I take my software from the first prototype through testing, release and ongoing maintenance.",
       [
-        "For Noelli, I connected a Swift app to a TypeScript service so the recipient can open each calendar door in a browser. In COMU, residents book courts on mobile and administrators set the rules on the web.",
-        "In Neon Swipe, I prototyped grouping similar photos on-device. In OpoCentro, I tested local speech transcription for interview practice, then chose native dictation to keep the app lightweight.",
-        "I run n8n on a Raspberry Pi 5 via Tailscale. After feedback on a workflow connecting several APIs, I added reusable steps, retries and structured logs so I could see where a request failed.",
-        "BeMyV reached 50,000+ organic downloads in ten days."
+        "Mobile & web apps · Published seven App Store apps. My work covers interface design, backend services, API integrations, subscriptions and companion websites.",
+        "Desktop & developer tools · Built a macOS tool for testing iPhone locations and routes. I handled device pairing, session recovery, code signing, notarization and updates.",
+        "Automation & integrations · I run self-hosted n8n workflows that connect business APIs and use AI to extract data from documents. I also automate routines at home with Home Assistant."
       ]
     ],
     [
       "Computacenter",
       "First Line Analyst",
       "Mar 2023 – Present",
-      "I troubleshoot around 20 requests a day for AstraZeneca staff in Sweden and the UK, document fixes in ServiceNow and coordinate escalations within agreed service levels.",
+      "I provide technical support to AstraZeneca employees across Sweden and the UK.",
       [
+        "Document fixes in ServiceNow and coordinate escalations within agreed service levels.",
         "Built Microsoft Copilot Studio agents that use call summaries, case history and support rules to suggest ticket fields and next steps for an analyst to review."
       ]
     ],
@@ -280,11 +280,11 @@
       "LLORCASA INOX",
       "Automation and AI Consultant",
       "Aug 2025 – Sep 2026",
-      "A stainless-steel supplier needed to turn incoming quality certificates into delivery notes.",
+      "I developed automation and AI tools for a stainless-steel supplier.",
       [
-        "Built email-triggered n8n workflows to extract certificate data, validate it against programmed rules, run calculations, fill the documents and deliver them.",
-        "A typical automated run took under two minutes. Preparing the same document manually had taken 15–20 minutes.",
-        "Built a React dashboard and a customer-facing chatbot that uses company information through an LLM API."
+        "Used n8n to extract emailed certificate data, check rules, run calculations and issue delivery notes.",
+        "Preparing a note by hand took 15–20 minutes. The workflow usually produced it in under two minutes.",
+        "Built a React dashboard and a customer-facing chatbot using company data and an LLM API."
       ]
     ],
     [

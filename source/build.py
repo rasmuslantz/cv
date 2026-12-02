@@ -142,9 +142,9 @@ def automation_overview():
 
 
 def career_overview():
-    return """<section class="wrap career-preview" id="experience"><div><h2>Career.</h2><p>I publish my own apps and run automations for small teams. I also work in enterprise technical support.</p>
+    return """<section class="wrap career-preview" id="experience"><div><h2>Career.</h2><p>I publish mobile apps, make desktop tools for developers and automate work for small teams. I also support AstraZeneca employees in Sweden and the UK through Computacenter.</p>
 <a class="textlink" href="career.html">See my full timeline →</a></div><div class="current-list">
-<a href="career.html#independent"><small>Jun 2024 – Present</small><strong>Independent Developer</strong><span>Apps and automation ↗</span></a>
+<a href="career.html#independent"><small>Jun 2024 – Present</small><strong>Independent Developer</strong><span>Apps, developer tools and automation ↗</span></a>
 <a href="career.html#computacenter"><small>Mar 2023 – Present</small><strong>Computacenter</strong><span>First Line Analyst ↗</span></a>
 </div></section>"""
 
@@ -314,9 +314,16 @@ def career_page():
     for name, role, dates, intro, bullets in data["experience"]:
         slug, target, label = records[name]
         proof = link(target, label + " →", "textlink") if target else ""
+        if slug == "independent":
+            proof = '<div class="role-project-links">' + proof + link("index.html#tools", "Desktop tools →", "textlink") + link("automation.html", "Automation case studies →", "textlink") + '</div>'
+        items = []
+        for bullet in bullets:
+            category, separator, detail = bullet.partition(" · ")
+            copy = f"<strong>{escape(category)}</strong> · {escape(detail)}" if separator else escape(bullet)
+            items.append(f"<li>{copy}</li>")
         events.append(f'''<li class="timeline-stop" id="{slug}"><div class="timeline-date">{role_detail_art(slug)}<span>{escape(dates)}</span></div><div class="timeline-copy">
 <h2>{escape(name)}</h2><h3>{escape(role)}</h3>{f"<p>{escape(intro)}</p>" if intro else ""}
-<ul>{"".join("<li>" + escape(b) + "</li>" for b in bullets)}</ul>{proof}</div></li>''')
+<ul>{"".join(items)}</ul>{proof}</div></li>''')
     return f"""<div class="wrap longform work-career"><div class="career-opening"><header class="page-intro">{link("index.html", "← Portfolio", "back")}<h1>Career<em>.</em></h1>
 <p>I started by building a tool for iOS developers. Today I publish my own apps, run automations for small teams and work in technical support.</p></header>{career_chart(records)}</div>
 <nav class="case-directory" aria-label="On this page">{link("#timeline", "Experience")}{link("#education", "Education")}{link("#languages", "Languages")}{link("#skills", "Technical skills")}</nav>

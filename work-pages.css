@@ -240,6 +240,7 @@
 .work-career .timeline { max-width: 950px; padding-top: 46px; }
 .work-career .timeline-stop { grid-template-columns: 185px minmax(0,1fr); gap: 24px; }
 .work-career .timeline-copy { padding-bottom: clamp(45px,5vw,69px); }
+.role-project-links { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; }
 .work-career .timeline-date {
   display: flex;
   flex-direction: column;
