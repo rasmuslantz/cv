@@ -36,7 +36,7 @@ def shell(
 <meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(description, quote=True)}"><meta property="og:image" content="{site}{cover}">
 <link rel="icon" href="{prefix}favicon.svg"><link rel="stylesheet" href="{prefix}styles.css"><script defer src="{prefix}script.js"></script></head><body>
 <a class="skip" href="#main">Skip to content</a><header class="mast wrap"><a class="brand" href="{home}"><span class="monogram" aria-hidden="true">rl.</span><span class="brand-name">Rasmus Lantz</span></a>
-<nav aria-label="Main navigation">{nav}{link(prefix + "Rasmus_Lantz_CV.pdf", "CV ↗", "cv")}</nav></header>
+<nav aria-label="Main navigation">{nav}<a class="cv" href="{prefix}Rasmus_Lantz_CV.pdf" download="Rasmus_Lantz_CV.pdf" aria-label="Download CV (PDF)">CV ↓</a></nav></header>
 <main id="main">{body}</main>
 <footer class="wrap footer" id="contact"><div><h2>Get in touch</h2>{link(mail, "rasmus.lantz@gmail.com")}</div><nav aria-label="External profiles">{link(github, "GitHub ↗")}{link(linkedin, "LinkedIn ↗")}{link(store, "App Store ↗")}</nav></footer></body></html>'''
 
