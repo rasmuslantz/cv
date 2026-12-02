@@ -1,16 +1,31 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Rasmus Lantz · Portfolio sharing card</title>
-<style>
-@font-face{font-family:DM;src:url(../assets/fonts/dm-sans.woff2);font-weight:100 1000}
-*{box-sizing:border-box}html,body{margin:0;width:1200px;height:630px}
-body{background:white;color:#101e30;font-family:DM,sans-serif;position:relative;padding:70px 82px}
-header{display:flex;align-items:center;justify-content:space-between}
-img{width:128px;height:128px}header span{font-size:29px;font-weight:510;color:#435061;letter-spacing:-.7px}
-h1{font-size:123px;letter-spacing:-7.9px;line-height:1;margin:61px 0 14px;font-weight:660}
-p{margin:0;font-size:54px;font-weight:460;letter-spacing:-2.3px;line-height:1.15}
-i{font-style:normal;color:#cf4c15}
-footer{position:absolute;bottom:62px;left:84px;right:84px;height:3px;background:#d9dedf}
-footer:before{content:"";display:block;width:104px;height:100%;background:#c64614}
-</style></head>
-<body><header><img src="../assets/rasmus-lantz-rl.png" alt="RL"><span>Barcelona</span></header>
-<h1>Rasmus Lantz</h1><p>App Developer <i>·</i> Automation</p><footer aria-hidden="true"></footer></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Rasmus Lantz · Apps &amp; automation</title>
+  <style>
+    @font-face { font-family: DM; src: url(../assets/fonts/dm-sans.woff2); font-weight: 100 1000; }
+    @font-face { font-family: Instrument; src: url(../assets/fonts/instrument-serif-italic.woff2); font-style: italic; }
+    * { box-sizing: border-box; }
+    html, body { width: 1200px; height: 630px; margin: 0; overflow: hidden; }
+    body { position: relative; font-family: DM, sans-serif; color: #fff6dd; background: #092767 url(share-workbench.webp) center / cover no-repeat; }
+    header, main, footer { position: absolute; left: 56px; }
+    header { top: 46px; display: flex; align-items: center; gap: 16px; }
+    header img { width: 62px; height: 62px; filter: brightness(0) invert(93%) sepia(22%) saturate(650%) hue-rotate(304deg) brightness(114%); }
+    header span { font-size: 24px; font-weight: 530; letter-spacing: -.5px; }
+    main { top: 143px; }
+    h1 { font-size: 132px; line-height: .88; font-weight: 660; letter-spacing: -9px; margin: 0; }
+    h1 em { display: block; font: italic 157px/.85 Instrument, Georgia, serif; letter-spacing: -7.5px; color: #ffbb85; margin-top: 6px; }
+    main p { font-size: 42px; font-weight: 540; letter-spacing: -1.6px; margin: 30px 0 0; }
+    footer { bottom: 42px; display: flex; align-items: center; gap: 13px; font-size: 24px; font-weight: 530; color: #fff3da; }
+    footer b { font-weight: 680; padding: 2px 12px 4px; background: #ff9a57; color: #17213a; border-radius: 6px; }
+    footer i { display: block; background: #e6ad89; height: 2px; width: 39px; position: relative; }
+    footer i::after { content: ''; position: absolute; top: -3px; right: 0; height: 6px; width: 6px; border-right: 2px solid #e6ad89; border-top: 2px solid #e6ad89; transform: rotate(45deg); }
+  </style>
+</head>
+<body>
+  <header><img src="../favicon.svg" alt=""><span>Barcelona</span></header>
+  <main><h1>Rasmus<em>Lantz.</em></h1><p>App Developer · Automation</p></main>
+  <footer aria-label="Delivery note workflow"><span>Supplier email</span><i></i><b>n8n</b><i></i><span>Delivery note</span></footer>
+</body>
+</html>
