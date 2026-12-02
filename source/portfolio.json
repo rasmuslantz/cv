@@ -1,0 +1,194 @@
+{
+  "apps": [
+    {
+      "slug": "opocentro",
+      "name": "OpoCentro",
+      "subtitle": "Police exam preparation",
+      "summary": "Candidates preparing for the Mossos d’Esquadra can take mock exams, revisit mistakes and track their progress. I structured the question bank, built the practice flows and handled subscriptions and release.",
+      "detail": "I built separate practice modes for theory and psychometric questions. A missed answer goes into review with an explanation, so candidates can use their next session to work on a particular weakness.",
+      "stack": "React Native · Expo · TypeScript",
+      "metric": "5,000+ theory questions and 2,000 psychometric exercises",
+      "version": "1.0.8",
+      "store": "https://apps.apple.com/es/app/opocentro-tests-mossos/id6811835507?l=en-GB",
+      "website": "https://opocentro.com/mossos-desquadra/",
+      "captions": [
+        "Study dashboard for Mossos exam practice",
+        "Psychometric question types and practice",
+        "Theory questions with explanations and sources"
+      ]
+    },
+    {
+      "slug": "drivesplit",
+      "name": "DriveSplit",
+      "subtitle": "Shared trip expenses",
+      "summary": "Drivers can estimate fuel or charging, tolls and parking, then split the trip by the distance each passenger actually travelled. I built the route planner, GPS recording and tested the cost calculations.",
+      "detail": "A passenger who joins halfway should pay for a different distance. The app ties each person to the stretch they travelled, then uses those distances in the final split. I tested the arithmetic independently of the map interface.",
+      "stack": "SwiftUI · MapKit · SwiftData · XCTest",
+      "metric": "",
+      "version": "1.0.1",
+      "store": "https://apps.apple.com/es/app/drivesplit-gasolina-y-gastos/id6804803059?l=en-GB",
+      "website": "https://drivesplit.pages.dev/",
+      "captions": [
+        "DriveSplit’s trip planning and trip history",
+        "Choosing a driving route on the map",
+        "Tracking the route and distance travelled"
+      ]
+    },
+    {
+      "slug": "bemyv",
+      "name": "BeMyV",
+      "subtitle": "Interactive Valentine invitations",
+      "summary": "I built an iPhone app for creating personal Valentine invitations that open through a web link. It reached 50,000+ organic downloads in ten days and ranked sixth in Spain’s Free Entertainment chart.",
+      "detail": "The sender creates an invitation in the app. The recipient opens a link, which keeps the invitation easy to share even if the two people use different phones. I handled the iOS app, purchases and release.",
+      "stack": "Swift · iOS · In-app purchases",
+      "metric": "50,000+ downloads in ten days",
+      "version": "1.0.3",
+      "store": "https://apps.apple.com/es/app/bemyv-invitaci%C3%B3n-san-valent%C3%ADn/id6758558628?l=en-GB",
+      "website": "https://bemyvapp.com/en",
+      "captions": [
+        "Writing a Valentine invitation",
+        "Choosing how the invitation will work",
+        "Personalizing the invitation before sharing"
+      ]
+    },
+    {
+      "slug": "noelli",
+      "name": "Noelli",
+      "subtitle": "Personal Advent calendars",
+      "summary": "People fill a calendar with photos, messages or videos and share a private link. I built the iPhone and iPad app, timed unlocking, purchases and eight-language localization. An Android version is in testing.",
+      "detail": "The recipient can open each day in a browser. I built the TypeScript service behind those links and the timing rules that decide which days can open. I’m also testing the Android app built with Kotlin and Compose.",
+      "stack": "Swift · TypeScript · Kotlin / Compose (testing)",
+      "metric": "",
+      "version": "1.0.9",
+      "store": "https://apps.apple.com/es/app/noelli-calendario-de-adviento/id6819336422?l=en-GB",
+      "website": "https://noelliapp.com/",
+      "captions": [
+        "Personal Advent calendar overview",
+        "Calendar with individually timed days",
+        "Adding a message to a calendar day"
+      ]
+    },
+    {
+      "slug": "comu",
+      "name": "COMU",
+      "subtitle": "Bookings for residential communities",
+      "summary": "I built mobile booking and web administration tools for shared courts and rooms. Residents can check availability and reserve a space. Administrators manage access and the rules for their community.",
+      "detail": "The mobile app and web tools share one database. I worked on authentication and database permissions so community access is enforced alongside booking rules. The iOS app is published and Android is in testing.",
+      "stack": "React Native · Expo · TypeScript · Supabase / PostgreSQL",
+      "metric": "",
+      "version": "1.0.2",
+      "store": "https://apps.apple.com/es/app/comu/id6820888595?l=en-GB",
+      "website": "https://mycomu.es/",
+      "captions": [
+        "Resident dashboard and shared spaces",
+        "Booking a court at an available time",
+        "Organizing a match in the community"
+      ]
+    },
+    {
+      "slug": "neon-swipe",
+      "name": "Neon Swipe",
+      "subtitle": "Photo library cleanup",
+      "summary": "I built a Flutter app to review photos, videos and screenshots by swiping. Undo and resumable sessions make it easier to work through a large library. I also built the bilingual website and maintain the app.",
+      "detail": "Keeping a photo and removing one are quick gestures, so recovery matters. I added undo and saved review progress. Separately, I’ve prototyped grouping similar photos with an on-device model. That experiment is still in development.",
+      "stack": "Flutter · Dart · Mobile media libraries",
+      "metric": "",
+      "version": "1.0.2",
+      "store": "https://apps.apple.com/es/app/neon-swipe/id6751445669?l=en-GB",
+      "website": "https://neonswipe-photos.pages.dev/",
+      "captions": [
+        "Opening a photo review session",
+        "Choosing whether to keep or remove a photo",
+        "Progress in a photo cleanup session"
+      ]
+    },
+    {
+      "slug": "rumbo",
+      "name": "Rumbo",
+      "subtitle": "Location and route testing on iPhone",
+      "summary": "I adapted my macOS tool PinShift into an iPhone app for testing locations and routes. I built pairing, connection feedback, session recovery and restoration of real GPS location. I maintain it for compatibility.",
+      "detail": "A test session needs a clear beginning and end. I worked on pairing, recovery when a connection drops and restoring the device’s real location afterwards. I also handled purchases and App Store release.",
+      "stack": "SwiftUI · MapKit · iOS",
+      "metric": "",
+      "version": "1.1.2",
+      "store": "https://apps.apple.com/es/app/rumbo-cambiar-ubicaci%C3%B3n/id6823306660?l=en-GB",
+      "website": "https://getrumbo.pages.dev/",
+      "captions": [
+        "Location testing on an iPhone map",
+        "Searching for a location to test",
+        "Available location and route test modes"
+      ]
+    }
+  ],
+  "experience": [
+    [
+      "Computacenter",
+      "First Line Analyst",
+      "Mar 2023 – Present",
+      "I support AstraZeneca staff in Sweden and the UK. I moved from full-time to 60% in September 2024 while studying.",
+      [
+        "Handle around 20 support interactions on a typical day. I troubleshoot incidents, document fixes in ServiceNow and coordinate specialist escalations within agreed service levels.",
+        "Built Microsoft Copilot Studio agents that use call summaries, case history and support rules to suggest ticket fields and next steps for an analyst to review."
+      ]
+    ],
+    [
+      "LLORCASA INOX",
+      "Automation and AI Consultant",
+      "Aug 2025 – Sep 2026",
+      "A stainless-steel supplier needed to turn incoming quality certificates into delivery notes.",
+      [
+        "Built email-triggered n8n workflows to extract certificate data, validate it against programmed rules, run calculations, fill the documents and deliver them.",
+        "A typical automated run took under two minutes. Preparing the same document manually had taken 15–20 minutes.",
+        "Built a React dashboard and a customer-facing chatbot that uses company information through an LLM API."
+      ]
+    ],
+    [
+      "Casa Puffy",
+      "Co-Founder and Automation Lead",
+      "Aug 2025 – Jun 2026",
+      "I co-founded a two-person Shopify gifting business and built its technical systems.",
+      [
+        "Built an Instagram bot for pricing, purchasing and shipping questions, handling around 100 new messages a day. Tracked links attributed 5–10 additional daily orders to Instagram after launch.",
+        "Automated about 90% of routine email support, including eligible returns and refunds. Exceptions went to human review, typically around ten minutes per person per week.",
+        "Built Next.js and TypeScript services using Shopify APIs and webhooks, from supplier issue tracking and localization to content publishing. Built a creator platform for screening, referrals, commissions and payouts with human review."
+      ]
+    ],
+    [
+      "Keystream Holding AB",
+      "Software Developer Intern",
+      "Sep 2022 – Mar 2023",
+      "",
+      [
+        "Built and documented a C tool for developing and troubleshooting an iOS SDK on macOS. Some workflows ran up to ten times faster than testing on a physical iPhone."
+      ]
+    ]
+  ],
+  "tools": [
+    [
+      "Development",
+      "Swift / SwiftUI, TypeScript, React, React Native / Expo, Next.js, Python, C"
+    ],
+    [
+      "Backend & automation",
+      "Supabase / PostgreSQL, REST APIs, webhooks, Shopify, n8n, LLM APIs, Microsoft Copilot Studio"
+    ],
+    [
+      "Engineering tools",
+      "Git / GitHub, Xcode, XCTest, Linux, Tailscale, ServiceNow"
+    ]
+  ],
+  "other": [
+    [
+      "PinShift",
+      "macOS location testing",
+      "I built a desktop tool for testing routes on a trusted iPhone, including device connection recovery, signing, notarization and updates.",
+      "React · TypeScript · Tauri / Rust · Python"
+    ],
+    [
+      "Self-hosted automation",
+      "Workflow infrastructure",
+      "I run e-commerce and industrial automations around the clock on a Raspberry Pi 5. I set up deployment, automated updates and secure remote administration.",
+      "n8n · Raspberry Pi 5 · Linux · Tailscale"
+    ]
+  ]
+}
