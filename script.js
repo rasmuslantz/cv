@@ -1,26 +1,138 @@
-// Screenshot links still open the image when native dialogs or JavaScript are unavailable.
-if (typeof HTMLDialogElement !== 'undefined') {
-  const links = document.querySelectorAll('.expand');
-  if (links.length) {
-    const dialog = document.createElement('dialog');
-    dialog.setAttribute('aria-label', 'App screenshot');
-    dialog.innerHTML = '<form method="dialog"><button autofocus>Close</button></form><img alt=""><p></p>';
-    document.body.append(dialog);
-    for (const link of links) {
-      link.addEventListener('click', event => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        const image = dialog.querySelector('img');
-        image.src = link.href;
-        image.alt = link.querySelector('img').alt;
-        dialog.querySelector('p').textContent = image.alt;
-        dialog.showModal();
-      });
+const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const dock = document.querySelector(".dock");
+if (dock) {
+  const links = Array.from(dock.querySelectorAll("[data-show]"));
+  function selectApp(link) {
+    for (const item of links) {
+      const active = item === link;
+      document.getElementById(item.getAttribute("aria-controls")).hidden =
+        !active;
+      if (active) item.setAttribute("aria-current", "true");
+      else item.removeAttribute("aria-current");
     }
-    dialog.addEventListener('click', event => {
-      if (event.target !== dialog) return;
-      const rect = dialog.getBoundingClientRect();
-      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  }
+  links.forEach((link, index) => {
+    link.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+        return;
+      event.preventDefault();
+      selectApp(link);
+    });
+    link.addEventListener("keydown", (event) => {
+      const offset = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+      if (!offset) return;
+      event.preventDefault();
+      const next = links[(index + offset + links.length) % links.length];
+      selectApp(next);
+      next.focus();
+    });
+  });
+}
+
+const rail = document.querySelector(".gallery-rail");
+if (rail) {
+  const controls = document.querySelector(".rail-controls");
+  const [previous, next] = controls.querySelectorAll("button");
+  controls.hidden = false;
+  function refreshControls() {
+    previous.disabled = rail.scrollLeft <= 2;
+    next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 3;
+  }
+  for (const button of controls.querySelectorAll("button")) {
+    button.addEventListener("click", () => {
+      rail.scrollBy({
+        left: Number(button.dataset.rail) * rail.clientWidth * 0.84,
+        behavior: motion.matches ? "instant" : "smooth",
+      });
     });
   }
+  rail.addEventListener("scroll", refreshControls, { passive: true });
+  window.addEventListener("resize", refreshControls);
+  window.addEventListener("load", refreshControls);
+  refreshControls();
+
+  if (typeof HTMLDialogElement !== "undefined") setupViewer(rail);
+}
+
+function setupViewer(rail) {
+  const links = Array.from(rail.querySelectorAll(".expand"));
+  const viewer = document.createElement("dialog");
+  viewer.className = "viewer";
+  viewer.setAttribute("aria-label", "Screenshot viewer");
+  viewer.innerHTML =
+    '<div class="viewer-head"><span class="count"></span><button type="button" class="close" aria-label="Close screenshot" autofocus>×</button></div><figure><img alt=""><figcaption aria-live="polite"></figcaption></figure><div class="viewer-foot"><button type="button" class="previous" aria-label="Previous screenshot">←</button><button type="button" class="next" aria-label="Next screenshot">→</button></div>';
+  document.body.append(viewer);
+  let index = 0;
+  let opener = null;
+  const image = viewer.querySelector("img");
+  function show(n) {
+    index = (n + links.length) % links.length;
+    const link = links[index];
+    image.src = link.href;
+    image.alt = link.querySelector("img").alt;
+    viewer.querySelector("figcaption").textContent = image.alt;
+    viewer.querySelector(".count").textContent =
+      index + 1 + " / " + links.length;
+  }
+  links.forEach((link, i) =>
+    link.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+        return;
+      event.preventDefault();
+      opener = link;
+      show(i);
+      viewer.showModal();
+    }),
+  );
+  viewer
+    .querySelector(".previous")
+    .addEventListener("click", () => show(index - 1));
+  viewer
+    .querySelector(".next")
+    .addEventListener("click", () => show(index + 1));
+  viewer
+    .querySelector(".close")
+    .addEventListener("click", () => viewer.close());
+  viewer.addEventListener("close", () =>
+    opener?.focus({ preventScroll: true }),
+  );
+  viewer.addEventListener("keydown", (event) => {
+    if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    show(index + (event.key === "ArrowRight" ? 1 : -1));
+  });
+  let start = null;
+  viewer.addEventListener(
+    "touchstart",
+    (event) => {
+      start =
+        event.touches.length === 1
+          ? [event.touches[0].clientX, event.touches[0].clientY]
+          : null;
+    },
+    { passive: true },
+  );
+  viewer.addEventListener(
+    "touchend",
+    (event) => {
+      if (!start) return;
+      const dx = event.changedTouches[0].clientX - start[0];
+      const dy = event.changedTouches[0].clientY - start[1];
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5)
+        show(index + (dx < 0 ? 1 : -1));
+      start = null;
+    },
+    { passive: true },
+  );
+  viewer.addEventListener("click", (event) => {
+    if (event.target !== viewer) return;
+    const b = viewer.getBoundingClientRect();
+    if (
+      event.clientX < b.left ||
+      event.clientX > b.right ||
+      event.clientY < b.top ||
+      event.clientY > b.bottom
+    )
+      viewer.close();
+  });
 }

@@ -1,0 +1,168 @@
+[
+  {
+    "slug": "delivery",
+    "company": "LLORCASA INOX",
+    "label": "Delivery notes",
+    "title": "A delivery note, straight from the supplier’s certificate.",
+    "metric": "<2 min",
+    "unit": "Typical automated run",
+    "before": "15–20 min",
+    "after": "Under 2 min",
+    "context": "Each shipment started with an email and a supplier’s quality certificate. Preparing the delivery note meant copying values from the certificate, checking the calculations and filling in another document.",
+    "build": "I connected the inbox to n8n. A model reads the certificate fields, then programmed rules check the values and do the calculations. The same workflow fills in the delivery note, files it and sends it.",
+    "result": "A note that used to take someone 15–20 minutes to prepare now takes under two minutes for the workflow to produce.",
+    "steps": [
+      [
+        "Receive",
+        "Supplier email + certificate"
+      ],
+      [
+        "Extract",
+        "Read the document fields"
+      ],
+      [
+        "Validate",
+        "Apply rules and calculations"
+      ],
+      [
+        "Deliver",
+        "Fill, save and send the note"
+      ]
+    ],
+    "tools": "n8n · Email · Document extraction · Validation rules"
+  },
+  {
+    "slug": "support",
+    "company": "Casa Puffy",
+    "label": "Email support",
+    "title": "Routine requests handled automatically. Exceptions kept visible.",
+    "metric": "≈90%",
+    "unit": "of email support automated",
+    "context": "In our two-person Shopify business, routine questions and eligible returns kept bringing us back to the inbox. Complaints and incomplete requests still needed someone to make a decision.",
+    "build": "I automated the routine paths and directed exceptions to human review. Eligible returns and refunds could follow the workflow, while the two founders retained control of unusual cases.",
+    "result": "We moved from daily inbox work to a weekly review of pending exceptions, typically around ten minutes per person.",
+    "steps": [
+      [
+        "Receive",
+        "Customer email"
+      ],
+      [
+        "Check",
+        "Request type and eligibility"
+      ],
+      [
+        "Resolve",
+        "Routine question or eligible return"
+      ],
+      [
+        "Review",
+        "Complaints and incomplete cases"
+      ]
+    ],
+    "tools": "Shopify · Workflow automation · Human review",
+    "examples": [
+      [
+        "Eligible return",
+        "The workflow can process a return that meets the store’s rules."
+      ],
+      [
+        "Missing details",
+        "The request stays pending for a person to check the missing information."
+      ],
+      [
+        "Complaint",
+        "A founder reviews the complaint and decides how to respond."
+      ]
+    ]
+  },
+  {
+    "slug": "instagram",
+    "company": "Casa Puffy",
+    "label": "Instagram sales support",
+    "title": "Answers to the questions shoppers asked before buying.",
+    "metric": "≈100",
+    "unit": "new Instagram messages per day",
+    "context": "Customers used Instagram to ask about prices, shipping and how to place an order. Many messages had gone unanswered.",
+    "build": "I built a bot to answer these questions and used tagged links to see when someone went on to order from the store.",
+    "result": "After launch, tagged links from Instagram accounted for around 5–10 orders a day.",
+    "steps": [
+      [
+        "Ask",
+        "Pricing, shipping or purchase question"
+      ],
+      [
+        "Answer",
+        "Product and purchase information"
+      ],
+      [
+        "Follow",
+        "Tagged link to the shop"
+      ],
+      [
+        "Attribute",
+        "Orders associated with Instagram"
+      ]
+    ],
+    "tools": "Instagram · Shopify · UTM attribution"
+  },
+  {
+    "slug": "affiliates",
+    "company": "Casa Puffy",
+    "label": "Creator operations",
+    "title": "One process from a creator’s application to their payout.",
+    "metric": "",
+    "unit": "",
+    "context": "The store needed to handle creator applications and associate referred orders with the right person before paying commissions.",
+    "build": "I built a creator platform covering application screening, eligibility checks, referral tracking, commissions, rewards and payouts. Review steps kept the team involved when a decision needed a person.",
+    "result": "The two founders could manage the programme from screening to payment on the platform I built.",
+    "steps": [
+      [
+        "Apply",
+        "Creator application"
+      ],
+      [
+        "Screen",
+        "Eligibility and human review"
+      ],
+      [
+        "Track",
+        "Referrals, rewards and commissions"
+      ],
+      [
+        "Pay",
+        "Creator payouts"
+      ]
+    ],
+    "tools": "Next.js · TypeScript · Shopify APIs · Webhooks"
+  },
+  {
+    "slug": "tickets",
+    "company": "Computacenter",
+    "label": "IT support tickets",
+    "title": "Turn call notes into a ticket an analyst can check.",
+    "metric": "≈20",
+    "unit": "support interactions I handle on a typical day",
+    "context": "In enterprise IT support, the information from a call has to become a useful incident record for the next analyst or specialist.",
+    "build": "I built Copilot Studio agents that use call summaries, support rules and case history to suggest ticket fields, notes and next steps. An analyst reviews the suggestions before using them.",
+    "result": "The output is a draft that supports the analyst’s decision. The daily interaction count is my support workload across the role.",
+    "steps": [
+      [
+        "Capture",
+        "Support call summary"
+      ],
+      [
+        "Consult",
+        "Existing case history and rules"
+      ],
+      [
+        "Suggest",
+        "Ticket fields, notes and next steps"
+      ],
+      [
+        "Review",
+        "Analyst checks the draft"
+      ]
+    ],
+    "tools": "Microsoft Copilot Studio · ServiceNow · Enterprise IT support"
+  }
+]

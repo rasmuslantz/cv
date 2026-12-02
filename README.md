@@ -1,13 +1,15 @@
 # Rasmus Lantz
 
-Software engineer in Barcelona. I build mobile apps and automate support and document workflows for small businesses.
+I build mobile apps and automate support and document workflows for small teams. I’m based in Barcelona.
 
-[View the portfolio](https://rasmuslantz.github.io/cv/) · [Download my CV](https://rasmuslantz.github.io/cv/Rasmus_Lantz_CV.pdf) · [Explore my apps on the App Store](https://apps.apple.com/es/developer/rasmus-lantz/id1835161840?l=en-GB)
+[Portfolio](https://rasmuslantz.github.io/cv/) · [App library](https://rasmuslantz.github.io/cv/projects.html) · [Download my CV](https://rasmuslantz.github.io/cv/Rasmus_Lantz_CV.pdf) · [App Store](https://apps.apple.com/es/developer/rasmus-lantz/id1835161840?l=en-GB)
 
-The [app collection](https://rasmuslantz.github.io/cv/#apps) includes seven releases with screenshots, engineering notes and links to the product. The portfolio also covers [automation projects](https://rasmuslantz.github.io/cv/#automation), [developer tools](https://rasmuslantz.github.io/cv/#tools) and [professional experience](https://rasmuslantz.github.io/cv/#experience).
+## Portfolio
 
-## Maintaining this site
+Seven app pages contain 54 gallery images, engineering notes and product links. Five automation case studies describe the original process, the steps I built and the outcome. The hardware illustration represents the type of Raspberry Pi I use.
 
-Edit `source/portfolio.json` for project and experience details and `source/build.py` for the static page templates. Run `python3 source/build.py` and commit the regenerated pages alongside the changes. The portfolio works with JavaScript disabled. JavaScript adds an accessible screenshot viewer.
+## Maintaining the site
 
-`source/app-store-assets.json` records the release, listing and original Apple artwork for each gallery. The optimized WebP images are served locally. The public CV omits my phone number.
+Edit `source/portfolio.json` for the apps, skills and experience, or `source/workflows.json` for workflow cases. Run `python3 source/build.py` to regenerate the static pages. Open `index.html` to preview them. All content, fonts and images are served locally. The app selector and screenshot viewer support keyboard navigation and reduced motion. The app library, case studies and full-size screenshot links also work without JavaScript.
+
+`source/app-store-assets.json` records the release, listing artwork and product-site media used for each app. The public CV omits my phone number.

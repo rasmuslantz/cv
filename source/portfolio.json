@@ -14,7 +14,27 @@
       "captions": [
         "Study dashboard for Mossos exam practice",
         "Psychometric question types and practice",
-        "Theory questions with explanations and sources"
+        "Theory questions with explanations and sources",
+        "Timed mock exam setup",
+        "Study topics organized by syllabus",
+        "Practising with previous official exams",
+        "Catalan language practice",
+        "Study history and progress"
+      ],
+      "cover": "Mock exams, mistake review and a study plan for future Mossos officers.",
+      "hero": [
+        "opocentro-home",
+        "opocentro-test"
+      ],
+      "extras": [
+        [
+          "opocentro-home",
+          "Daily study plan on the home screen"
+        ],
+        [
+          "opocentro-test",
+          "Correction with an explanation and its source"
+        ]
       ]
     },
     {
@@ -31,7 +51,27 @@
       "captions": [
         "DriveSplit’s trip planning and trip history",
         "Choosing a driving route on the map",
-        "Tracking the route and distance travelled"
+        "Tracking the route and distance travelled",
+        "Fuel, tolls and parking in the trip total",
+        "Each passenger’s share of the cost",
+        "Sharing a trip and its payment status",
+        "Selecting fuel prices for the route",
+        "Saved trips and costs over time"
+      ],
+      "cover": "Split a road trip by the distance each passenger travels.",
+      "hero": [
+        "drivesplit-plan",
+        "drivesplit-split"
+      ],
+      "extras": [
+        [
+          "drivesplit-plan",
+          "Planning the Barcelona to Girona route"
+        ],
+        [
+          "drivesplit-split",
+          "Changing the percentage split for each passenger"
+        ]
       ]
     },
     {
@@ -48,8 +88,16 @@
       "captions": [
         "Writing a Valentine invitation",
         "Choosing how the invitation will work",
-        "Personalizing the invitation before sharing"
-      ]
+        "Personalizing the invitation before sharing",
+        "The invitation as it appears to the recipient",
+        "Viewing the recipient’s reply"
+      ],
+      "cover": "An invitation made on an iPhone, with a Valentine’s reply just a link away.",
+      "hero": [
+        4,
+        3
+      ],
+      "extras": []
     },
     {
       "slug": "noelli",
@@ -65,8 +113,18 @@
       "captions": [
         "Personal Advent calendar overview",
         "Calendar with individually timed days",
-        "Adding a message to a calendar day"
-      ]
+        "Adding a message to a calendar day",
+        "Picking a festive calendar design",
+        "Creating a letter with words and a photo",
+        "Sharing a calendar by private link",
+        "Opening today’s surprise"
+      ],
+      "cover": "Make a private Advent calendar for someone, one message at a time.",
+      "hero": [
+        1,
+        5
+      ],
+      "extras": []
     },
     {
       "slug": "comu",
@@ -82,7 +140,30 @@
       "captions": [
         "Resident dashboard and shared spaces",
         "Booking a court at an available time",
-        "Organizing a match in the community"
+        "Organizing a match in the community",
+        "Finding other residents to play with",
+        "Sharing availability",
+        "Booking spaces beyond the padel court",
+        "All the resident’s bookings together"
+      ],
+      "cover": "Court and room bookings for neighbours who share a building.",
+      "hero": [
+        "comu-book",
+        "comu-home"
+      ],
+      "extras": [
+        [
+          "comu-book",
+          "Choosing a court and time slot"
+        ],
+        [
+          "comu-home",
+          "Reservations and open matches in the resident dashboard"
+        ],
+        [
+          "comu-admin",
+          "Community administration on the web"
+        ]
       ]
     },
     {
@@ -99,8 +180,16 @@
       "captions": [
         "Opening a photo review session",
         "Choosing whether to keep or remove a photo",
-        "Progress in a photo cleanup session"
-      ]
+        "Progress in a photo cleanup session",
+        "Restoring an item marked for removal",
+        "Sharing photos from the review flow"
+      ],
+      "cover": "An easier way to work through a crowded camera roll, one swipe at a time.",
+      "hero": [
+        1,
+        4
+      ],
+      "extras": []
     },
     {
       "slug": "rumbo",
@@ -116,8 +205,18 @@
       "captions": [
         "Location testing on an iPhone map",
         "Searching for a location to test",
-        "Available location and route test modes"
-      ]
+        "Available location and route test modes",
+        "Choosing a radius around a test location",
+        "Configuring a short simulated walk",
+        "Drawing and adjusting a test route",
+        "Saving favourite places and returning to them"
+      ],
+      "cover": "Test a location or a route on an iPhone, then restore its real position.",
+      "hero": [
+        6,
+        5
+      ],
+      "extras": []
     }
   ],
   "experience": [
