@@ -56,7 +56,7 @@ def shell(title, description, body, prefix="", path="", cover=None):
 <meta property="og:type" content="website"><meta property="og:url" content="{site}{path}">
 <meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(description, quote=True)}"><meta property="og:image" content="{site}{cover}">
 <meta property="og:image:alt" content="{image_alt}">{image_size}<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{site}{cover}"><meta name="twitter:image:alt" content="{image_alt}">
-<link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg?brand=rl"><link rel="manifest" href="{prefix}site.webmanifest?brand=rl"><link rel="apple-touch-icon" href="{prefix}assets/rasmus-lantz-rl.png?brand=rl"><link rel="stylesheet" href="{prefix}styles.css?v=rl"><script defer src="{prefix}script.js?v=studio"></script>{page_assets}</head><body>
+<link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg?brand=rl"><link rel="manifest" href="{prefix}site.webmanifest?brand=rl"><link rel="apple-touch-icon" href="{prefix}assets/rasmus-lantz-rl.png?brand=rl"><link rel="stylesheet" href="{prefix}styles.css?v=notebook"><script defer src="{prefix}script.js?v=notebook"></script>{page_assets}</head><body>
 <a class="skip" href="#main">Skip to content</a><header class="mast wrap"><a class="brand" href="{home}"><img class="brand-symbol" src="{prefix}assets/rl-icon.webp?brand=rl" width="38" height="38" alt=""><span class="brand-name">Rasmus Lantz</span></a>
 <nav aria-label="Main navigation">{nav}<a class="cv" href="{prefix}Rasmus_Lantz_CV.pdf" download="Rasmus_Lantz_CV.pdf" aria-label="Download CV (PDF)">CV ↓</a></nav></header>
 <main id="main">{body}</main>
@@ -107,31 +107,11 @@ def switcher():
     )
 
 
-def app_reel():
-    projects = [
-        ("comu", "COMU", "Community court bookings", "The resident dashboard and the court booking screen in COMU."),
-        ("drivesplit", "DriveSplit", "Shared trips and expenses", "A route through Barcelona and the resulting passenger cost split in DriveSplit."),
-        ("opocentro", "OpoCentro", "Police exam practice", "The study dashboard and a practice question in OpoCentro."),
-    ]
-    shots, captions = [], []
-    for index, (slug, name, summary, alt) in enumerate(projects):
-        state = 'class="reel-shot is-active" fetchpriority="high"' if index == 0 else 'class="reel-shot" hidden decoding="async"'
-        shots.append(f'<img {state} src="assets/studio/{slug}.webp" width="1200" height="800" alt="{alt}">')
-        hidden = "" if index == 0 else " hidden"
-        captions.append(f'<a class="reel-caption" href="apps/{slug}.html"{hidden}><img src="assets/apps/{slug}-0.webp" width="36" height="36" alt=""><span><strong>{name} <span aria-hidden="true">↗</span></strong><small>{summary}</small></span></a>')
-    return f'''<figure class="app-reel" aria-label="Selected app screenshots"><div class="reel-stage">{"".join(shots)}</div>
-<figcaption><div class="reel-captions">{"".join(captions)}</div>
-<div class="reel-controls" role="group" aria-label="App preview controls" hidden>
-<button type="button" class="reel-previous" aria-label="Previous app preview">←</button>
-<button type="button" class="reel-play" aria-label="Pause app previews"><span class="reel-symbol" aria-hidden="true"></span></button>
-<button type="button" class="reel-next" aria-label="Next app preview">→</button></div></figcaption></figure>'''
-
-
 def home_intro():
-    return f"""<header class="workshop-hero wrap"><div class="hero-copy"><p class="location">Software developer in Barcelona</p><h1>Rasmus <em>Lantz.</em></h1>
+    return """<header class="workshop-hero wrap"><div class="hero-copy"><p class="location">Software developer in Barcelona</p><h1>Rasmus <em>Lantz.</em></h1>
 <p>I make mobile apps and automate the work people repeat. I like figuring out why something feels awkward, sketching another way to do it and putting that idea in someone’s hands.</p>
 <nav class="hero-actions" aria-label="Explore my work"><a class="solid" href="#apps">Explore my apps ↓</a><a class="textlink" href="automation.html">See my automations →</a></nav></div>
-{app_reel()}</header>"""
+<div class="notebook-print"><img src="assets/studio/workflow-notebook.webp" srcset="assets/studio/workflow-notebook-small.webp 600w, assets/studio/workflow-notebook.webp 1200w" sizes="(max-width: 760px) 94vw, (max-width: 1400px) 52vw, 680px" width="1200" height="800" fetchpriority="high" alt="An open notebook with a sketched email-to-document workflow, an orange pencil and a Raspberry Pi."></div></header>"""
 
 
 def automation_overview():
