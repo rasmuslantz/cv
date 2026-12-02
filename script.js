@@ -1,32 +1,172 @@
 const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const dock = document.querySelector(".dock");
-if (dock) {
-  const links = Array.from(dock.querySelectorAll("[data-show]"));
-  function selectApp(link) {
-    for (const item of links) {
-      const active = item === link;
-      document.getElementById(item.getAttribute("aria-controls")).hidden =
-        !active;
-      if (active) item.setAttribute("aria-current", "true");
-      else item.removeAttribute("aria-current");
+const collection = document.querySelector(".collection");
+if (collection) setupSlideshow(collection);
+
+function setupSlideshow(collection) {
+  const stage = collection.querySelector(".stage");
+  const dock = collection.querySelector(".dock");
+  const selectors = Array.from(dock.querySelectorAll("[data-show]"));
+  const panels = selectors.map((item) =>
+    document.getElementById(item.getAttribute("aria-controls")),
+  );
+  const controls = collection.querySelector(".slide-controls");
+  const playback = controls.querySelector(".playback");
+  const position = controls.querySelector(".slide-position");
+  const interval = 7000;
+  let index = 0;
+  let playing = !motion.matches;
+  let hovering = false;
+  let inView = true;
+  let timer;
+  let pointerIntent;
+  let touchStart;
+
+  collection.setAttribute("aria-roledescription", "carousel");
+  dock.setAttribute("role", "tablist");
+  selectors.forEach((item, i) => {
+    item.id = "choose-" + item.dataset.show;
+    item.setAttribute("role", "tab");
+    panels[i].setAttribute("role", "tabpanel");
+    panels[i].setAttribute("aria-labelledby", item.id);
+  });
+  controls.hidden = false;
+
+  function schedule() {
+    window.clearTimeout(timer);
+    playback.dataset.playing = String(playing);
+    playback.setAttribute(
+      "aria-label",
+      playing ? "Pause slideshow" : "Play slideshow",
+    );
+    playback.title = playback.getAttribute("aria-label");
+    stage.setAttribute("aria-live", playing ? "off" : "polite");
+    if (playing && !hovering && inView && !document.hidden) {
+      timer = window.setTimeout(() => show(index + 1), interval);
     }
   }
-  links.forEach((link, index) => {
-    link.addEventListener("click", (event) => {
+
+  function show(next, manual = false, backward = false) {
+    if (manual) playing = false;
+    index = (next + panels.length) % panels.length;
+    stage.dataset.direction = backward ? "previous" : "next";
+    selectors.forEach((item, i) => {
+      const current = i === index;
+      panels[i].toggleAttribute("inert", !current);
+      panels[i].hidden = false;
+      item.tabIndex = current ? 0 : -1;
+      item.setAttribute("aria-selected", String(current));
+      if (current) item.setAttribute("aria-current", "true");
+      else item.removeAttribute("aria-current");
+    });
+    position.textContent = index + 1 + " / " + panels.length;
+    schedule();
+  }
+
+  controls
+    .querySelector(".prev-slide")
+    .addEventListener("click", () => show(index - 1, true, true));
+  controls
+    .querySelector(".next-slide")
+    .addEventListener("click", () => show(index + 1, true));
+  // Capture the requested action before pointer focus pauses rotation.
+  playback.addEventListener("pointerdown", () => {
+    pointerIntent = !playing;
+  });
+  playback.addEventListener("click", (event) => {
+    playing =
+      event.detail && pointerIntent !== undefined ? pointerIntent : !playing;
+    pointerIntent = undefined;
+    if (playing) hovering = false;
+    schedule();
+  });
+  selectors.forEach((item, i) => {
+    item.addEventListener("click", (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
         return;
       event.preventDefault();
-      selectApp(link);
+      show(i, true, i < index);
     });
-    link.addEventListener("keydown", (event) => {
-      const offset = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
-      if (!offset) return;
+    item.addEventListener("keydown", (event) => {
+      const targets = {
+        ArrowLeft: i - 1,
+        ArrowRight: i + 1,
+        Home: 0,
+        End: panels.length - 1,
+      };
+      if (!(event.key in targets)) return;
       event.preventDefault();
-      const next = links[(index + offset + links.length) % links.length];
-      selectApp(next);
-      next.focus();
+      show(targets[event.key], true, targets[event.key] < i);
+      selectors[index].focus();
     });
   });
+  collection.addEventListener("focusin", (event) => {
+    if (
+      !collection.contains(event.relatedTarget) ||
+      event.target !== playback
+    ) {
+      playing = false;
+      schedule();
+    }
+  });
+  collection.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse") {
+      hovering = true;
+      schedule();
+    }
+  });
+  collection.addEventListener("pointerleave", () => {
+    hovering = false;
+    schedule();
+  });
+  stage.addEventListener(
+    "touchstart",
+    (event) => {
+      const finger = event.touches[0];
+      touchStart =
+        event.touches.length === 1 && !event.target.closest("a, button")
+          ? { x: finger.clientX, y: finger.clientY }
+          : null;
+      if (touchStart) window.clearTimeout(timer);
+    },
+    { passive: true },
+  );
+  stage.addEventListener(
+    "touchend",
+    (event) => {
+      if (!touchStart) {
+        schedule();
+        return;
+      }
+      const finger = event.changedTouches[0];
+      const dx = finger.clientX - touchStart.x;
+      const dy = finger.clientY - touchStart.y;
+      touchStart = null;
+      if (Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy) * 1.5)
+        show(index + (dx < 0 ? 1 : -1), true, dx > 0);
+      else schedule();
+    },
+    { passive: true },
+  );
+  stage.addEventListener(
+    "touchcancel",
+    () => {
+      touchStart = null;
+      schedule();
+    },
+    { passive: true },
+  );
+  motion.addEventListener("change", () => {
+    if (motion.matches) playing = false;
+    schedule();
+  });
+  document.addEventListener("visibilitychange", schedule);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      schedule();
+    }).observe(stage);
+  }
+  show(0);
 }
 
 const rail = document.querySelector(".gallery-rail");

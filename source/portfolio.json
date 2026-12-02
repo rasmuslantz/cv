@@ -5,7 +5,7 @@
       "name": "OpoCentro",
       "subtitle": "Police exam preparation",
       "summary": "Candidates preparing for the Mossos d’Esquadra can take mock exams, revisit mistakes and track their progress. I structured the question bank, built the practice flows and handled subscriptions and release.",
-      "detail": "I built separate practice modes for theory and psychometric questions. A missed answer goes into review with an explanation, so candidates can use their next session to work on a particular weakness.",
+      "detail": "I structured the question bank, built the practice modes and handled subscriptions and release. While experimenting with voice input for interview practice, I tried local transcription. For now I chose system dictation so an optional feature could stay lightweight.",
       "stack": "React Native · Expo · TypeScript",
       "metric": "5,000+ theory questions and 2,000 psychometric exercises",
       "version": "1.0.8",
@@ -35,14 +35,19 @@
           "opocentro-test",
           "Correction with an explanation and its source"
         ]
-      ]
+      ],
+      "story": {
+        "title": "Give each mistake a place in the next study session.",
+        "why": "Someone preparing for the Mossos d’Esquadra entrance exams has to learn the theory and practise psychometric questions. A score alone says little about what to study tomorrow. I built the review flow around the questions a candidate got wrong.",
+        "shipped": "The released app brings together more than 5,000 theory questions and 2,000 psychometric exercises. Candidates can sit a timed mock exam and return to missed questions with explanations."
+      }
     },
     {
       "slug": "drivesplit",
       "name": "DriveSplit",
       "subtitle": "Shared trip expenses",
       "summary": "Drivers can estimate fuel or charging, tolls and parking, then split the trip by the distance each passenger actually travelled. I built the route planner, GPS recording and tested the cost calculations.",
-      "detail": "A passenger who joins halfway should pay for a different distance. The app ties each person to the stretch they travelled, then uses those distances in the final split. I tested the arithmetic independently of the map interface.",
+      "detail": "I attached each passenger to the part of the journey they travelled. MapKit handles the route, while the cost calculation runs separately. That let me test the split with XCTest without starting a GPS session.",
       "stack": "SwiftUI · MapKit · SwiftData · XCTest",
       "metric": "",
       "version": "1.0.1",
@@ -72,14 +77,19 @@
           "drivesplit-split",
           "Changing the percentage split for each passenger"
         ]
-      ]
+      ],
+      "story": {
+        "title": "What if someone joins halfway?",
+        "why": "On a shared drive, the group can change along the way. Dividing the final bill equally charges the last person in for kilometres they never travelled. I wanted the route itself to be part of the calculation.",
+        "shipped": "A driver can plan a trip or record it with GPS, include fuel or charging, tolls and parking, then share a breakdown of what each passenger owes."
+      }
     },
     {
       "slug": "bemyv",
       "name": "BeMyV",
       "subtitle": "Interactive Valentine invitations",
       "summary": "I built an iPhone app for creating personal Valentine invitations that open through a web link. It reached 50,000+ organic downloads in ten days and ranked sixth in Spain’s Free Entertainment chart.",
-      "detail": "The sender creates an invitation in the app. The recipient opens a link, which keeps the invitation easy to share even if the two people use different phones. I handled the iOS app, purchases and release.",
+      "detail": "I built the iOS invitation editor, the flow for sharing a personal link and the in-app purchases. The sender can customise the invitation, preview what the other person will see and come back to their reply.",
       "stack": "Swift · iOS · In-app purchases",
       "metric": "50,000+ downloads in ten days",
       "version": "1.0.3",
@@ -97,14 +107,19 @@
         4,
         3
       ],
-      "extras": []
+      "extras": [],
+      "story": {
+        "title": "A Valentine you can open on either phone.",
+        "why": "A personal Valentine loses some of its charm if the first thing the recipient has to do is install an app. I built the two sides differently. You make the invitation on your iPhone, and the person you send it to can open it in a browser.",
+        "shipped": "BeMyV reached 50,000+ organic downloads in its first ten days and ranked sixth on Spain’s Free Entertainment chart."
+      }
     },
     {
       "slug": "noelli",
       "name": "Noelli",
       "subtitle": "Personal Advent calendars",
       "summary": "People fill a calendar with photos, messages or videos and share a private link. I built the iPhone and iPad app, timed unlocking, purchases and eight-language localization. An Android version is in testing.",
-      "detail": "The recipient can open each day in a browser. I built the TypeScript service behind those links and the timing rules that decide which days can open. I’m also testing the Android app built with Kotlin and Compose.",
+      "detail": "I built the Swift app and the TypeScript service behind the shared calendars. The service decides which day is available when a recipient opens a link. I also handled purchases and localisation, and I’m testing the Android version in Kotlin and Compose.",
       "stack": "Swift · TypeScript · Kotlin / Compose (testing)",
       "metric": "",
       "version": "1.0.9",
@@ -124,14 +139,19 @@
         1,
         5
       ],
-      "extras": []
+      "extras": [],
+      "story": {
+        "title": "A calendar made for one person.",
+        "why": "I wanted the surprise behind each Advent door to be something personal, like a photo or a note. The person giving the calendar can put it together ahead of time, while the person receiving it discovers one day at a time.",
+        "shipped": "The iPhone and iPad app is available in eight languages. Recipients open their calendar through a private web link. The Android edition is in testing."
+      }
     },
     {
       "slug": "comu",
       "name": "COMU",
       "subtitle": "Bookings for residential communities",
       "summary": "I built mobile booking and web administration tools for shared courts and rooms. Residents can check availability and reserve a space. Administrators manage access and the rules for their community.",
-      "detail": "The mobile app and web tools share one database. I worked on authentication and database permissions so community access is enforced alongside booking rules. The iOS app is published and Android is in testing.",
+      "detail": "I built the resident booking flow and the web administration tools on a shared PostgreSQL database. I worked on authentication and database permissions so each community’s access rules apply to the underlying bookings.",
       "stack": "React Native · Expo · TypeScript · Supabase / PostgreSQL",
       "metric": "",
       "version": "1.0.2",
@@ -164,14 +184,19 @@
           "comu-admin",
           "Community administration on the web"
         ]
-      ]
+      ],
+      "story": {
+        "title": "Is the court free on Thursday evening?",
+        "why": "Residents need a quick answer. The person managing the building needs to decide who can book, when and under what rules. I built COMU around these two jobs so both sides work from the same availability.",
+        "shipped": "Residents can reserve courts or rooms in the published iOS app. Administrators manage access and booking rules on the web. The Android app is in testing."
+      }
     },
     {
       "slug": "neon-swipe",
       "name": "Neon Swipe",
       "subtitle": "Photo library cleanup",
       "summary": "I built a Flutter app to review photos, videos and screenshots by swiping. Undo and resumable sessions make it easier to work through a large library. I also built the bilingual website and maintain the app.",
-      "detail": "Keeping a photo and removing one are quick gestures, so recovery matters. I added undo and saved review progress. Separately, I’ve prototyped grouping similar photos with an on-device model. That experiment is still in development.",
+      "detail": "I built the app in Flutter and maintain its bilingual website. I’ve also prototyped grouping similar photos and assessing photo quality with an on-device model. That experiment is still separate from the published app.",
       "stack": "Flutter · Dart · Mobile media libraries",
       "metric": "",
       "version": "1.0.2",
@@ -189,14 +214,19 @@
         1,
         4
       ],
-      "extras": []
+      "extras": [],
+      "story": {
+        "title": "Make a photo cleanup easy to put down.",
+        "why": "Deciding which photos to keep is straightforward until there are hundreds left to review. I designed Neon Swipe for short sessions, with a way to undo a swipe and pick up where you left off.",
+        "shipped": "The published app lets people review photos, videos and screenshots, recover a mistaken choice and resume a session later."
+      }
     },
     {
       "slug": "rumbo",
       "name": "Rumbo",
       "subtitle": "Location and route testing on iPhone",
       "summary": "I adapted my macOS tool PinShift into an iPhone app for testing locations and routes. I built pairing, connection feedback, session recovery and restoration of real GPS location. I maintain it for compatibility.",
-      "detail": "A test session needs a clear beginning and end. I worked on pairing, recovery when a connection drops and restoring the device’s real location afterwards. I also handled purchases and App Store release.",
+      "detail": "I adapted the pairing and connection flow from PinShift, built the route interface with MapKit and worked on recovering a session after a disconnect. I also handled purchases and App Store release.",
       "stack": "SwiftUI · MapKit · iOS",
       "metric": "",
       "version": "1.1.2",
@@ -216,7 +246,12 @@
         6,
         5
       ],
-      "extras": []
+      "extras": [],
+      "story": {
+        "title": "Taking a desktop testing tool onto the iPhone.",
+        "why": "PinShift began on macOS as a way to test a location on a trusted iPhone. With Rumbo I wanted to bring the route controls onto the phone and make it clear when a test was running and how to get back to the real GPS position.",
+        "shipped": "Rumbo is on the App Store. A user can choose a test location, draw a route and restore the device’s real position when the session ends. I maintain the app for compatibility."
+      }
     }
   ],
   "experience": [

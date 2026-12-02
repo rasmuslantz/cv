@@ -20,7 +20,9 @@ def link(href, label, cls=""):
     return f'<a href="{escape(href, quote=True)}" class="{cls}">{escape(label)}</a>'
 
 
-def shell(title, description, body, prefix="", path=""):
+def shell(
+    title, description, body, prefix="", path="", cover="assets/portfolio-preview.jpg"
+):
     home = prefix + "index.html"
     nav = (
         link(prefix + "projects.html", "Apps")
@@ -31,7 +33,7 @@ def shell(title, description, body, prefix="", path=""):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)}</title><meta name="description" content="{escape(description, quote=True)}">
 <link rel="canonical" href="{site}{path}"><meta name="theme-color" content="#faf9f5">
-<meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(description, quote=True)}"><meta property="og:image" content="{site}assets/portfolio-preview.jpg">
+<meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(description, quote=True)}"><meta property="og:image" content="{site}{cover}">
 <link rel="icon" href="{prefix}favicon.svg"><link rel="stylesheet" href="{prefix}styles.css"><script defer src="{prefix}script.js"></script></head><body>
 <a class="skip" href="#main">Skip to content</a><header class="mast wrap"><a class="brand" href="{home}"><span class="monogram" aria-hidden="true">rl.</span><span class="brand-name">Rasmus Lantz</span></a>
 <nav aria-label="Main navigation">{nav}{link(prefix + "Rasmus_Lantz_CV.pdf", "CV ↗", "cv")}</nav></header>
@@ -65,8 +67,8 @@ def stage(a, first=False):
         )
         for ref in a["hero"]
     )
-    return f"""<article class="feature visual-{slug}" id="feature-{slug}" {"hidden" if not first else ""}>
-<div class="feature-copy">{picture(a, 0, "", cls="feature-icon", eager=first)}<p class="feature-type">{escape(a["subtitle"])}</p><h2>{a["name"]}</h2><p class="feature-desc">{escape(a["cover"])}</p>
+    return f"""<article class="feature cover-photo visual-{slug}" id="feature-{slug}" {"hidden" if not first else ""}>
+<div class="feature-copy">{picture(a, 0, "", cls="feature-icon", eager=first)}<p class="feature-type">{escape(a["subtitle"])}</p><h2 class="wordmark">{a["name"]}</h2><p class="feature-desc">{escape(a["cover"])}</p>
 {link(path_to_app(a), "Explore " + a["name"] + " →", "on-dark")}</div><div class="visual-pair" aria-hidden="true">{screens}</div></article>"""
 
 
@@ -88,8 +90,13 @@ def home_intro():
 
 
 def app_collection():
+    controls = """<div class="slide-controls" hidden>
+<button type="button" class="playback" aria-label="Pause slideshow"><span class="playback-icon" aria-hidden="true"></span></button>
+<button type="button" class="prev-slide" aria-label="Previous app">←</button>
+<span class="slide-position" aria-hidden="true">1 / 7</span>
+<button type="button" class="next-slide" aria-label="Next app">→</button></div>"""
     return f"""<section class="wrap collection" id="apps" aria-label="Featured apps">
-<div class="stage">{"".join(stage(a, i == 0) for i, a in enumerate(apps))}</div>{switcher()}
+<div class="show-window">{controls}<div class="stage">{"".join(stage(a, i == 0) for i, a in enumerate(apps))}</div></div>{switcher()}
 <div class="shelf-links">{link("projects.html", "Browse all seven apps →", "textlink")}{link(store, "App Store portfolio ↗", "quietlink")}</div></section>"""
 
 
@@ -179,19 +186,32 @@ def image_series(a):
 
 def detail(a, nextapp):
     prefix = "../"
-    screens = screenshots(a)
     slug = a["slug"]
-    top = f"""<header class="app-heading wrap">{link("../projects.html", "← All apps", "back")}<div class="app-title">{picture(a, 0, "", prefix, "app-icon", True)}<div><p class="location">{escape(a["subtitle"])}</p><h1>{a["name"]}</h1></div></div>
-<div class="app-lead"><p>{escape(a["summary"])}</p><nav aria-label="Product links">{link(a["store"], "App Store ↗", "solid")}{link(a["website"], "Product website ↗", "textlink")}</nav></div></header>"""
-    gallery = f"""<section class="wrap gallery-section" aria-label="Product screenshots"><div class="gallery-head"><h2>In the app<span> / {len(screens)} views</span></h2><div class="rail-controls" hidden><button type="button" data-rail="-1" aria-label="Previous screenshots">←</button><button type="button" data-rail="1" aria-label="Next screenshots">→</button></div></div><div class="gallery-rail" tabindex="0">{image_series(a)}</div></section>"""
-    detail = f"""<section class="wrap breakdown"><div><h2>What I built.</h2><p>{escape(a["detail"])}</p></div><div><h3>Built with</h3><p>{escape(a["stack"])}</p>{('<p class="result">' + escape(a["metric"]) + "</p>") if a["metric"] else ""}</div></section>
+    story = a["story"]
+    name = escape(a["name"])
+    top = f"""<header class="app-heading wrap">
+{link("../projects.html", "← All apps", "back")}
+<div class="case-cover cover-photo visual-{slug}"><div class="case-cover-copy">
+{picture(a, 0, "", prefix, "app-icon", True)}
+<p class="feature-type">{escape(a["subtitle"])}</p><h1 class="wordmark">{name}</h1>
+<p class="case-deck">{escape(a["cover"])}</p>
+<nav aria-label="Product links">{link(a["store"], "App Store ↗", "on-dark")}{link(a["website"], "Product website ↗", "cover-link")}</nav></div></div>
+<nav class="case-index" aria-label="On this page">{link("#story", "The story")}{link("#screens", "Screenshots")}{link("#build", "Build notes")}</nav></header>"""
+    narrative = f"""<section class="wrap case-story" id="story" aria-labelledby="story-title">
+<div><p class="section-label">Why I built it</p><h2 id="story-title">{escape(story["title"])}</h2><p>{escape(story["why"])}</p></div>
+<aside aria-label="Published result"><h3>What shipped</h3><p>{escape(story["shipped"])}</p></aside></section>"""
+    gallery = f"""<section class="wrap gallery-section" id="screens" aria-label="Product screenshots"><div class="gallery-head"><h2>In the app<span> / {len(screenshots(a))} views</span></h2><div class="rail-controls" hidden><button type="button" data-rail="-1" aria-label="Previous screenshots">←</button><button type="button" data-rail="1" aria-label="Next screenshots">→</button></div></div><div class="gallery-rail" tabindex="0">{image_series(a)}</div></section>"""
+    notes = f"""<section class="wrap breakdown" id="build"><div><h2>Build notes.</h2><p>{escape(a["detail"])}</p></div><div><h3>Built with</h3><p>{escape(a["stack"])}</p></div></section>
 <nav class="wrap project-nav" aria-label="More projects">{link("../projects.html", "All seven apps", "textlink")}{link(nextapp["slug"] + ".html", "Next · " + nextapp["name"] + " →", "textlink")}</nav>"""
     return shell(
         a["name"] + " | Rasmus Lantz",
         a["summary"],
-        top + gallery + detail,
+        top + narrative + gallery + notes,
         prefix,
         f"apps/{slug}.html",
+        cover="assets/trip-photo.webp"
+        if slug == "drivesplit"
+        else f"assets/covers/{slug}.webp",
     )
 
 
@@ -200,7 +220,7 @@ def library():
     for a in apps:
         sample = "".join(picture(a, n, eager=True) for n in a["hero"])
         cards.append(
-            f'''<a class="catalog-card" href="{path_to_app(a)}"><div class="catalog-art visual-{a["slug"]}">{sample}</div><div class="catalog-name">{picture(a, 0)}<div><h2>{a["name"]}</h2><p>{escape(a["subtitle"])}</p></div><span aria-hidden="true">↗</span></div></a>'''
+            f'''<a class="catalog-card visual-{a["slug"]}" href="{path_to_app(a)}"><div class="catalog-art cover-photo visual-{a["slug"]}">{sample}</div><div class="catalog-name">{picture(a, 0)}<div><h2 class="wordmark">{a["name"]}</h2><p>{escape(a["subtitle"])}</p></div><span aria-hidden="true">↗</span></div></a>'''
         )
     return (
         '<section class="wrap library"><header>'
