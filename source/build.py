@@ -142,9 +142,9 @@ def automation_overview():
 
 
 def career_overview():
-    return """<section class="wrap career-preview" id="experience"><div><h2>Career.</h2><p>My working week spans enterprise support and independent product development.</p>
+    return """<section class="wrap career-preview" id="experience"><div><h2>Career.</h2><p>I publish my own apps and run automations for small teams. I also work in enterprise technical support.</p>
 <a class="textlink" href="career.html">See my full timeline →</a></div><div class="current-list">
-<a href="career.html#independent"><small>Jun 2024 – Present</small><strong>Independent Developer</strong><span>Apps and tools ↗</span></a>
+<a href="career.html#independent"><small>Jun 2024 – Present</small><strong>Independent Developer</strong><span>Apps and automation ↗</span></a>
 <a href="career.html#computacenter"><small>Mar 2023 – Present</small><strong>Computacenter</strong><span>First Line Analyst ↗</span></a>
 </div></section>"""
 
@@ -318,7 +318,7 @@ def career_page():
 <h2>{escape(name)}</h2><h3>{escape(role)}</h3>{f"<p>{escape(intro)}</p>" if intro else ""}
 <ul>{"".join("<li>" + escape(b) + "</li>" for b in bullets)}</ul>{proof}</div></li>''')
     return f"""<div class="wrap longform work-career"><div class="career-opening"><header class="page-intro">{link("index.html", "← Portfolio", "back")}<h1>Career<em>.</em></h1>
-<p>I started by building a tool for iOS developers. Today I work in technical support, publish my own apps and bring what I learn from both into automation projects.</p></header>{career_chart(records)}</div>
+<p>I started by building a tool for iOS developers. Today I publish my own apps, run automations for small teams and work in technical support.</p></header>{career_chart(records)}</div>
 <nav class="case-directory" aria-label="On this page">{link("#timeline", "Experience")}{link("#education", "Education")}{link("#languages", "Languages")}{link("#skills", "Technical skills")}</nav>
 <ol class="timeline" id="timeline" aria-label="Professional experience, ongoing roles first">{"".join(events)}</ol>{education()}</div>"""
 

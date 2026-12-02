@@ -257,21 +257,22 @@
   "experience": [
     [
       "Independent Developer",
-      "Mobile apps and developer tools",
+      "Apps, developer tools and automation",
       "Jun 2024 – Present",
-      "Seven of my apps are on the App Store. I design and support them alongside my work at Computacenter.",
+      "I take my own mobile apps from the first working screen to App Store release. I design the interfaces, write the app and backend code, and handle testing, purchases and updates.",
       [
-        "Take products from the first working screen through testing, release, purchases and updates. My projects include native iOS apps, cross-platform mobile apps and web services.",
-        "BeMyV reached 50,000+ organic downloads in ten days. DriveSplit grew out of a question about how to split the cost of a shared trip fairly."
+        "For Noelli, I connected a Swift app to a TypeScript service so the recipient can open each calendar door in a browser. In COMU, residents book courts on mobile and administrators set the rules on the web.",
+        "In Neon Swipe, I prototyped grouping similar photos on-device. In OpoCentro, I tested local speech transcription for interview practice, then chose native dictation to keep the app lightweight.",
+        "I run n8n on a Raspberry Pi 5 via Tailscale. After feedback on a workflow connecting several APIs, I added reusable steps, retries and structured logs so I could see where a request failed.",
+        "BeMyV reached 50,000+ organic downloads in ten days."
       ]
     ],
     [
       "Computacenter",
       "First Line Analyst",
       "Mar 2023 – Present",
-      "I support AstraZeneca staff in Sweden and the UK. I moved from full-time to 60% in September 2024 while studying.",
+      "I troubleshoot around 20 requests a day for AstraZeneca staff in Sweden and the UK, document fixes in ServiceNow and coordinate escalations within agreed service levels.",
       [
-        "Handle around 20 support interactions on a typical day. I troubleshoot incidents, document fixes in ServiceNow and coordinate specialist escalations within agreed service levels.",
         "Built Microsoft Copilot Studio agents that use call summaries, case history and support rules to suggest ticket fields and next steps for an analyst to review."
       ]
     ],
