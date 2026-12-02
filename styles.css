@@ -139,16 +139,10 @@ summary:focus-visible,
   font-size: 1.12rem;
 }
 .monogram {
-  display: grid;
-  place-items: center;
+  display: block;
+  flex: none;
   width: 34px;
   height: 34px;
-  border-radius: 10px;
-  background: var(--forest);
-  color: #e7f2ce;
-  font: italic 27px/0.9 var(--display);
-  letter-spacing: -0.12em;
-  padding-right: 3px;
 }
 nav a,
 .back,
@@ -986,7 +980,6 @@ summary i::after {
   .monogram {
     width: 27px;
     height: 27px;
-    font-size: 22px;
   }
   .mast nav {
     gap: 10px;

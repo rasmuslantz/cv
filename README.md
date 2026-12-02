@@ -1,4 +1,4 @@
-# Rasmus Lantz
+[![Rasmus Lantz — Apps & automation](assets/portfolio-preview.jpg)](https://rasmuslantz.github.io/cv/)
 
 I build mobile apps and automate support and document workflows for small teams. I’m based in Barcelona.
 
@@ -13,3 +13,5 @@ Seven app pages tell the story behind each product, show its released features a
 Edit `source/portfolio.json` for the apps, skills and experience, or `source/workflows.json` for workflow cases. Run `python3 source/build.py` to regenerate the static pages. Open `index.html` to preview them. All content, fonts and images are served locally. The featured apps advance every seven seconds. Readers can pause playback, swipe, select a project or use the keyboard. Reduced motion starts the slideshow paused. The app library, case studies and full-size screenshot links also work without JavaScript.
 
 `source/app-store-assets.json` records the release, listing artwork and product-site media used for each app. The public CV omits my phone number.
+
+The RL monogram is available as [SVG](favicon.svg) and [PNG](assets/rasmus-lantz-rl.png). The portfolio cover uses a generated illustration and the App Store and Google Play symbols from [Font Awesome Free](https://fontawesome.com/), © Fonticons, Inc., used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

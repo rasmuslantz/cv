@@ -20,9 +20,14 @@ def link(href, label, cls=""):
     return f'<a href="{escape(href, quote=True)}" class="{cls}">{escape(label)}</a>'
 
 
-def shell(
-    title, description, body, prefix="", path="", cover="assets/portfolio-preview.jpg"
-):
+def shell(title, description, body, prefix="", path="", cover=None):
+    if cover is None:
+        cover = "assets/portfolio-preview.jpg?brand=rl"
+        image_alt = "Rasmus Lantz, apps and automation for iOS and Android"
+        image_size = '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+    else:
+        image_alt = escape(title.split("|")[0].strip() + " project cover", quote=True)
+        image_size = ""
     home = prefix + "index.html"
     nav = (
         link(prefix + "projects.html", "Apps")
@@ -33,9 +38,11 @@ def shell(
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)}</title><meta name="description" content="{escape(description, quote=True)}">
 <link rel="canonical" href="{site}{path}"><meta name="theme-color" content="#faf9f5">
+<meta property="og:type" content="website"><meta property="og:url" content="{site}{path}">
 <meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(description, quote=True)}"><meta property="og:image" content="{site}{cover}">
-<link rel="icon" href="{prefix}favicon.svg"><link rel="stylesheet" href="{prefix}styles.css"><script defer src="{prefix}script.js"></script></head><body>
-<a class="skip" href="#main">Skip to content</a><header class="mast wrap"><a class="brand" href="{home}"><span class="monogram" aria-hidden="true">rl.</span><span class="brand-name">Rasmus Lantz</span></a>
+<meta property="og:image:alt" content="{image_alt}">{image_size}<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{site}{cover}"><meta name="twitter:image:alt" content="{image_alt}">
+<link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg?brand=rl"><link rel="apple-touch-icon" href="{prefix}assets/rasmus-lantz-rl.png"><link rel="stylesheet" href="{prefix}styles.css"><script defer src="{prefix}script.js"></script></head><body>
+<a class="skip" href="#main">Skip to content</a><header class="mast wrap"><a class="brand" href="{home}"><img class="monogram" src="{prefix}favicon.svg?brand=rl" width="34" height="34" alt=""><span class="brand-name">Rasmus Lantz</span></a>
 <nav aria-label="Main navigation">{nav}<a class="cv" href="{prefix}Rasmus_Lantz_CV.pdf" download="Rasmus_Lantz_CV.pdf" aria-label="Download CV (PDF)">CV ↓</a></nav></header>
 <main id="main">{body}</main>
 <footer class="wrap footer" id="contact"><div><h2>Get in touch</h2>{link(mail, "rasmus.lantz@gmail.com")}</div><nav aria-label="External profiles">{link(github, "GitHub ↗")}{link(linkedin, "LinkedIn ↗")}{link(store, "App Store ↗")}</nav></footer></body></html>'''

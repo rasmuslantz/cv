@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="17" fill="#18382f"/><text x="30" y="46" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="46" letter-spacing="-5" fill="#e7f2ce">rl.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="name">
+  <title id="name">Rasmus Lantz</title>
+  <rect width="128" height="128" rx="26" fill="#173c32"/>
+  <g transform="translate(7 0) skewX(-6)">
+    <path fill="#fff5df" fill-rule="evenodd" d="M22 33h28c15 0 24 8 24 21 0 10-6 18-16 21l17 20H58L42 76h-7v19H22zm13 13v18h15c7 0 11-3 11-10 0-5-4-8-11-8z"/>
+    <path fill="#daed73" d="M79 33h14v49h18l-4 13H79z"/>
+  </g>
+</svg>
