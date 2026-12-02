@@ -1608,24 +1608,6 @@ summary i::after {
 .hero-actions .solid {
   background: var(--ink);
 }
-.notebook-print {
-  padding: clamp(5px, .6vw, 9px);
-  border: 1px solid #d5d2c8;
-  border-radius: 12px;
-  background: #fffefa;
-  box-shadow: 0 12px 26px -19px #44392675;
-  transform: rotate(-1deg);
-}
-.notebook-print img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 6px;
-}
-@media (max-width: 760px) {
-  .notebook-print { transform: none; }
-}
-
 .apps-heading {
   display: flex;
   flex-wrap: wrap;

@@ -31,7 +31,9 @@ def shell(title, description, body, prefix="", path="", cover=None):
         image_alt = escape(title.split("|")[0].strip() + " project cover", quote=True)
         image_size = ""
     page_assets = ""
-    if path in ("automation.html", "career.html"):
+    if not path:
+        page_assets = '<link rel="stylesheet" href="app-orbit.css"><script defer src="app-orbit.js"></script>'
+    elif path in ("automation.html", "career.html"):
         page_assets = '<link rel="stylesheet" href="work-pages.css"><script defer src="work-pages.js"></script>'
     home = prefix + "index.html"
     nav_items = [
@@ -107,11 +109,27 @@ def switcher():
     )
 
 
+def app_orbit():
+    links = []
+    for app in sorted(apps, key=lambda a: a["slug"] != "bemyv"):
+        name = escape(app["name"], quote=True)
+        detail = escape(app["subtitle"], quote=True)
+        links.append(
+            f'<a class="orbit-app" href="{path_to_app(app)}" data-detail="{detail}" aria-label="{name}">'
+            f'<img src="{shot_path(app, 0)}" width="88" height="88" alt=""><span>{name}</span></a>'
+        )
+    return f"""<div class="app-orbit"><nav class="orbit-stage" aria-label="Explore projects by app icon">
+<div class="orbit-track" aria-hidden="true"></div>
+<div class="orbit-caption" aria-hidden="true"><em></em><span></span></div>
+{"".join(links)}</nav>
+<button type="button" class="orbit-playback" aria-label="Pause app animation" hidden><span aria-hidden="true"></span><b>Pause</b></button></div>"""
+
+
 def home_intro():
-    return """<header class="workshop-hero wrap"><div class="hero-copy"><p class="location">Software developer in Barcelona</p><h1>Rasmus <em>Lantz.</em></h1>
+    return f"""<header class="workshop-hero wrap"><div class="hero-copy"><p class="location">Software developer in Barcelona</p><h1>Rasmus <em>Lantz.</em></h1>
 <p>I make mobile apps and automate the work people repeat. I like figuring out why something feels awkward, sketching another way to do it and putting that idea in someone’s hands.</p>
 <nav class="hero-actions" aria-label="Explore my work"><a class="solid" href="#apps">Explore my apps ↓</a><a class="textlink" href="automation.html">See my automations →</a></nav></div>
-<div class="notebook-print"><img src="assets/studio/workflow-notebook.webp" srcset="assets/studio/workflow-notebook-small.webp 600w, assets/studio/workflow-notebook.webp 1200w" sizes="(max-width: 760px) 94vw, (max-width: 1400px) 52vw, 680px" width="1200" height="800" fetchpriority="high" alt="An open notebook with a sketched email-to-document workflow, an orange pencil and a Raspberry Pi."></div></header>"""
+{app_orbit()}</header>"""
 
 
 def automation_overview():
