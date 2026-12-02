@@ -24,8 +24,8 @@ def link(href, label, cls=""):
 
 def shell(title, description, body, prefix="", path="", cover=None):
     if cover is None:
-        cover = "assets/portfolio-preview.jpg?art=workshop"
-        image_alt = "Barcelona route map, a delivery note and a Raspberry Pi on a developer’s workbench"
+        cover = "assets/portfolio-preview.jpg?card=studio"
+        image_alt = "Rasmus Lantz — App Developer · Automation, Barcelona"
         image_size = '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
     else:
         image_alt = escape(title.split("|")[0].strip() + " project cover", quote=True)
@@ -53,8 +53,8 @@ def shell(title, description, body, prefix="", path="", cover=None):
 <meta property="og:type" content="website"><meta property="og:url" content="{site}{path}">
 <meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(description, quote=True)}"><meta property="og:image" content="{site}{cover}">
 <meta property="og:image:alt" content="{image_alt}">{image_size}<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{site}{cover}"><meta name="twitter:image:alt" content="{image_alt}">
-<link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg?art=workshop"><link rel="apple-touch-icon" href="{prefix}assets/rasmus-lantz-rl.png?art=workshop"><link rel="stylesheet" href="{prefix}styles.css"><script defer src="{prefix}script.js"></script></head><body>
-<a class="skip" href="#main">Skip to content</a><header class="mast wrap"><a class="brand" href="{home}"><img class="monogram" src="{prefix}favicon.svg?art=workshop" width="34" height="34" alt=""><span class="brand-name">Rasmus Lantz</span></a>
+<link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg?brand=studio"><link rel="apple-touch-icon" href="{prefix}assets/rasmus-lantz-rl.png?brand=studio"><link rel="stylesheet" href="{prefix}styles.css?v=studio"><script defer src="{prefix}script.js?v=studio"></script></head><body>
+<a class="skip" href="#main">Skip to content</a><header class="mast wrap"><a class="brand" href="{home}"><img class="monogram" src="{prefix}assets/rl-icon.webp" width="38" height="38" alt=""><span class="brand-name">Rasmus Lantz</span></a>
 <nav aria-label="Main navigation">{nav}<a class="cv" href="{prefix}Rasmus_Lantz_CV.pdf" download="Rasmus_Lantz_CV.pdf" aria-label="Download CV (PDF)">CV ↓</a></nav></header>
 <main id="main">{body}</main>
 <footer class="wrap footer" id="contact"><div><h2>Get in touch</h2>{link(mail, "rasmus.lantz@gmail.com")}</div><nav aria-label="External profiles">{link(github, "GitHub ↗")}{link(linkedin, "LinkedIn ↗")}{link(store, "App Store ↗")}</nav></footer></body></html>'''
@@ -104,11 +104,31 @@ def switcher():
     )
 
 
+def app_reel():
+    projects = [
+        ("comu", "COMU", "Community court bookings", "The resident dashboard and the court booking screen in COMU."),
+        ("drivesplit", "DriveSplit", "Shared trips and expenses", "A route through Barcelona and the resulting passenger cost split in DriveSplit."),
+        ("opocentro", "OpoCentro", "Police exam practice", "The study dashboard and a practice question in OpoCentro."),
+    ]
+    shots, captions = [], []
+    for index, (slug, name, summary, alt) in enumerate(projects):
+        state = 'class="reel-shot is-active" fetchpriority="high"' if index == 0 else 'class="reel-shot" hidden decoding="async"'
+        shots.append(f'<img {state} src="assets/studio/{slug}.webp" width="1200" height="800" alt="{alt}">')
+        hidden = "" if index == 0 else " hidden"
+        captions.append(f'<a class="reel-caption" href="apps/{slug}.html"{hidden}><img src="assets/apps/{slug}-0.webp" width="36" height="36" alt=""><span><strong>{name} <span aria-hidden="true">↗</span></strong><small>{summary}</small></span></a>')
+    return f'''<figure class="app-reel" aria-label="Selected app screenshots"><div class="reel-stage">{"".join(shots)}</div>
+<figcaption><div class="reel-captions">{"".join(captions)}</div>
+<div class="reel-controls" role="group" aria-label="App preview controls" hidden>
+<button type="button" class="reel-previous" aria-label="Previous app preview">←</button>
+<button type="button" class="reel-play" aria-label="Pause app previews"><span class="reel-symbol" aria-hidden="true"></span></button>
+<button type="button" class="reel-next" aria-label="Next app preview">→</button></div></figcaption></figure>'''
+
+
 def home_intro():
-    return """<header class="workshop-hero wrap"><div class="hero-copy"><p class="location">Software developer in Barcelona</p><h1>Rasmus <em>Lantz.</em></h1>
+    return f"""<header class="workshop-hero wrap"><div class="hero-copy"><p class="location">Software developer in Barcelona</p><h1>Rasmus <em>Lantz.</em></h1>
 <p>I make mobile apps and automate the work people repeat. I like figuring out why something feels awkward, sketching another way to do it and putting that idea in someone’s hands.</p>
 <nav class="hero-actions" aria-label="Explore my work"><a class="solid" href="#apps">Explore my apps ↓</a><a class="textlink" href="automation.html">See my automations →</a></nav></div>
-<figure class="workshop-art"><img src="assets/workbench.webp" width="1440" height="720" fetchpriority="high" alt="Illustration of a Barcelona route on a phone, a delivery note and a Raspberry Pi connected by a drawn line."></figure></header>"""
+{app_reel()}</header>"""
 
 
 def automation_overview():

@@ -14,4 +14,4 @@ Edit `source/portfolio.json` for the apps, skills and experience, or `source/wor
 
 `source/app-store-assets.json` records the release, listing artwork and product-site media used for each app. The public CV omits my phone number.
 
-The RL monogram is available as [SVG](favicon.svg) and [PNG](assets/rasmus-lantz-rl.png). The wordless workbench illustration brings together the Barcelona route planner, an industrial delivery note and the Raspberry Pi I use to run workflows.
+The [RL app icon](assets/rasmus-lantz-rl.png) has a [small-size favicon](favicon.svg). The homepage cycles through actual screens from COMU, DriveSplit and OpoCentro. The separate [sharing card](assets/portfolio-preview.jpg) identifies the portfolio when linked from LinkedIn.

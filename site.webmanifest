@@ -7,7 +7,7 @@
   "theme_color": "#fcfaf4",
   "icons": [
     {
-      "src": "assets/rasmus-lantz-rl.png?art=workshop",
+      "src": "assets/rasmus-lantz-rl.png?brand=studio",
       "sizes": "512x512",
       "type": "image/png"
     }
